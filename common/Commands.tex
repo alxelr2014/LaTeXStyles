@@ -1,0 +1,109 @@
+
+
+% creates a mathoperator \m#2 = #2
+\NewDocumentCommand{\NewMathOpCommand}{sm}{
+    \IfBooleanTF{#1}
+    {\expandafter\DeclareMathOperator* \csname m#2\endcsname{#2}}
+    {\expandafter\DeclareMathOperator \csname m#2\endcsname{#2}}}
+%
+
+
+% create a function type with operator prefix+name.
+\NewDocumentCommand{\NewMathFuncCommand}{O{func}mm}{
+    \expandafter \NewDocumentCommand \csname #2#3\endcsname {sE{_^}{{}{}}m}{
+        \IfBooleanTF{##1}
+        {\IfBlankTF{##4}
+            {\expandafter\ensuremath \csname m#3\endcsname_{##2}^{##3}}
+            { \expandafter \ensuremath \csname #1\endcsname*{\csname m#3\endcsname_{##2}^{##3}\!}{##4}}}
+        {\IfBlankTF{##4}
+            {\expandafter\ensuremath \csname m#3\endcsname_{##2}^{##3}}
+            { \expandafter \ensuremath \csname #1\endcsname{\csname m#3\endcsname_{##2}^{##3}\!}{##4}}}
+    }}
+
+
+% create a paired delimiter
+\NewDocumentCommand{\NewPairDelimCommand}{mmm}{
+    \expandafter \DeclarePairedDelimiter \csname#1p\endcsname{#2}{#3}
+    \expandafter \NewDocumentCommand \csname #1\endcsname {som}{
+        \IfBooleanTF{##1}
+        {
+            \begingroup
+            \text{\delimitershortfall=-1pt
+                \delimiterfactor=1001
+                \ensuremath{{\expandafter \csname #1p\endcsname*{##3}}}}
+            \endgroup}
+        {
+            \IfNoValueTF{##2}
+            {\begingroup
+                \text{\delimitershortfall=5pt
+                    \delimiterfactor=901
+                    \ensuremath{{\expandafter \csname #1p\endcsname*{##3}}}}
+                \endgroup}
+            {            \begingroup
+                \text{\delimitershortfall=5pt
+                    \delimiterfactor=901
+                    \ensuremath{{\expandafter \csname #1p\endcsname[##2]{##3}}}}
+                \endgroup}}}}
+%
+
+
+
+% creates a tripled delimiter
+\NewDocumentCommand{\NewTripleDelimCommand}{mmmm}{%
+    \expandafter \DeclarePairedDelimiterX \csname #1t\endcsname[2]{#2}{#4}{##1 \; \delimsize#3 \; \mathopen{}##2}
+    \expandafter \NewDocumentCommand \csname #1\endcsname {somm}{
+        \IfBooleanTF{##1}
+        {
+            \begingroup
+            \text{\delimitershortfall=-1pt
+                \delimiterfactor=1001
+                \ensuremath{{\expandafter \csname #1t\endcsname*{##3}{##4}}}}
+            \endgroup}
+        {
+            \IfNoValueTF{##2}
+            {\begingroup
+                \text{\delimitershortfall=5pt
+                    \delimiterfactor=901
+                    \ensuremath{{\expandafter \csname #1t\endcsname*{##3}{##4}}}}
+                \endgroup}
+            {            \begingroup
+                \text{\delimitershortfall=5pt
+                    \delimiterfactor=901
+                    \ensuremath{{\expandafter \csname #1t\endcsname[##2]{##3}{##4}}}}
+                \endgroup}}}}
+
+% creates a function type
+\NewDocumentCommand{\NewFuncCommand}{mm}{
+    % name and delimtype
+    \expandafter \NewDocumentCommand \csname #1\endcsname {somm}{
+        \IfBooleanTF{##1}
+        {\expandafter \ensuremath  {##3} \expandafter \csname #2\endcsname*{##4}}
+        {\IfNoValueTF{##2}
+            {\expandafter \ensuremath  {##3} \expandafter \csname #2\endcsname{##4}}
+            {\expandafter \ensuremath  {##3} \expandafter \csname #2\endcsname[##2]{##4}}}}}
+
+\NewDocumentCommand{\NewOpFuncCommand}{mmm}{
+    % name, funcdelimtype, and argdelimtype
+    \expandafter \NewDocumentCommand \csname #1\endcsname {somm}{
+        \IfBooleanTF{##1}
+        {\expandafter \ensuremath  \csname #2\endcsname*{##3} \expandafter \csname #3\endcsname*{##4}}
+        {\IfNoValueTF{##2}
+            {\expandafter \ensuremath  \csname #2\endcsname{##3} \expandafter \csname #3\endcsname{##4}}
+            {\expandafter \ensuremath  \csname #2\endcsname[##2]{##3} \expandafter \csname #3\endcsname[##2]{##4}}}}}
+
+\NewDocumentCommand{\NewDoubleDefDelimCommand}{mmmmmm}{
+    %name maindelims secondarydelim secondarydelimreps
+    \NewPairDelimCommand{#1p}{#2}{#3}
+    \NewTripleDelimCommand{#1t}{#2}{#4}{#3}
+    \expandafter \NewDocumentCommand \csname #1\endcsname {sod#5#6m}{
+        \IfBooleanTF{##1}
+        {\IfNoValueTF{##3}
+            {\expandafter \ensuremath  \csname #1p\endcsname*{##4}}
+            {\expandafter \ensuremath  \csname #1t\endcsname*{##3}{##4}}}
+        {\IfNoValueTF{##2}
+            {\IfNoValueTF{##3}
+                {\expandafter \ensuremath \csname #1p\endcsname{##4}}
+                {\expandafter \ensuremath \csname #1t\endcsname{##3}{##4}}}
+            {\IfNoValueTF{##3}
+                {\expandafter \ensuremath \csname #1p\endcsname[##2]{##4}}
+                {\expandafter \ensuremath \csname #1t\endcsname[##2]{##3}{##4}}}}}}

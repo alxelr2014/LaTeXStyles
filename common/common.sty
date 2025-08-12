@@ -5,6 +5,7 @@
 \RequirePackage{mathtools}
 \RequirePackage{amssymb}
 %\RequirePackage{mathrsfs}
+\RequirePackage{mleftright}
 \RequirePackage{tikz}
 \usetikzlibrary{decorations,arrows,positioning, automata}
 \tikzset{every picture/.style={->,>=stealth',shorten >=1pt,auto,node distance=3cm,
@@ -14,7 +15,7 @@
 
 
 
-
+\input{Commands.tex}
 \input{Letters.tex}
 \input{Notation.tex}
 \input{Cryptography.tex}
@@ -34,7 +35,7 @@
 \DeclareMathOperator{\boundary}{bdry}
 \DeclareMathOperator*{\vspan}{span}
 \DeclareMathOperator*{\Image}{Im}
-\DeclareMathOperator*{\id}{id}
+\DeclareMathOperator{\id}{id}
 \DeclareMathOperator*{\dom}{dom}
 \DeclareMathOperator*{\rng}{rng}
 
@@ -132,6 +133,8 @@
 
 \newcommand{\commutator}[2]{\ensuremath{\clcl{#1}{#2}}}
 \newcommand{\anticommutator}[2]{\ensuremath{\curlyclcl{#1}{#2}}}
+
+
 \newcommand{\vectar}[1]{\ensuremath{\vec{#1}}}
 \DeclareRobustCommand{\vectbf}[1]{\ensuremath{\bm{#1}}}
 \newcommand{\conj}[1]{\ensuremath{{#1^{\ast}}}}

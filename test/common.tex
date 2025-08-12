@@ -1,0 +1,51 @@
+\documentclass{report}
+\usepackage{common}
+\NewMathOpCommand{worlf}
+\NewMathFuncCommand{hello}{worlf}
+
+% \NewPairDelimCommand{test}{\{}{)}
+\begin{document}
+    \section{Notation}
+    The intervals are \(\clcl{a}{-b},\clop{a}{b},\opcl{a}{b},\opop{a}{b}\), \(-b\) and \(a - b\).
+
+    A sample of brackets and functions.
+    \(\square\bracket{\bracket*{\bracket{3}}}\square, \square\bracket[\Bigg]{\bracket*{\bracket{3}}}\square\)
+    
+
+    \(\eval*{\func{f}{\dfrac{1}{2}}}_2\)
+
+
+    \begin{equation*}
+        \abs{\bracket{\dfrac{1}{2}}} ,\; \abs*{\bracket{\dfrac{1}{2}}}, \; \abs{\bracket*{\dfrac{1}{2}}},\;  \abs*{\bracket*{\dfrac{1}{2}}}, \; \abs[\Big]{\bracket{\dfrac{1}{2}}}
+    \end{equation*}
+    \begin{equation*}
+        \func{f}{\func{g}{\func{h}{x}}},\; \func{e}{\func*{f}{\func{g}{\func*{h}{\func{i}{x}}}}},\; \func{f}{\func*{g}{\func{h}{x}}}, \; \func[\Big]{f}{x}
+    \end{equation*}
+    \begin{equation*}
+        e\bracket{f\bracket*{g\bracket{h\bracket*{i\bracket{x}}}}}
+    \end{equation*}
+    \begin{equation*}
+        \operatorFunc{f}{g}\; \operatorFunc{\func{f}{x}}{y}, \; \operatorFunc*{\func{f}{x}}{y},\; \operatorFunc[\Bigg]{\func{f}{x}}{y}
+    \end{equation*}
+    \begin{equation*}
+        \abs{\abs*{\abs{\abs{\abs{x}}}}}
+    \end{equation*}
+    Subscript for norm.
+    \begin{equation*}
+        \norm{a}_2
+    \end{equation*}
+    Braket and Set commands.
+    \begin{equation*}
+        \braket{\psi}{\phi}, \; \braket{\func{\psi}{1}}{\func{\phi}{2}}, \; \braket*{\func{\psi}{1}}{\func{\phi}{2}}
+    \end{equation*}
+
+    \begin{align*}
+        \set{w \in A} && \set*{w \in \func{f}{A}} && \set[\Bigg]{w \in \func{f}{A}}\\
+        \set<w \in U>{w \in A} && \set*<w \in U>{w \in \func{f}{A}} && \set[\Bigg]<w \in U>{w \in \func{f}{A}}
+    \end{align*}
+
+    \begin{align*}
+         \func{f}{\calM}\\ \func{f_{}^{}}{\calM} \\ \helloworlf{\calM}
+    \end{align*}
+    % \(\braket{1}{2}, \set<w \in W>{\func{f}{w} = 1}\)
+\end{document}
