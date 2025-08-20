@@ -1,7 +1,7 @@
 INFO:  ANSI Code Page: 1252
 INFO:  latexindent.exe version 3.24.4, 2024-07-18, a script to indent .tex files
-       latexindent.exe lives here: C:/texlive/2024/bin/windows/
-       Sun Aug 10 01:29:03 2025
+       latexindent.exe lives here: C:/texlive/2023/bin/windows/
+       Wed Aug 20 02:47:10 2025
        Filename: c:/texlive/texmf-local/tex/latex/local/common/__latexindent_temp_Commands.tex
 INFO:  Processing switches:
        -y|--yaml: YAML settings specified via command line
@@ -9,11 +9,11 @@ INFO:  Processing switches:
 INFO:  Directory for backup files and log file c:\texlive\texmf-local\tex\latex\local\test\indent.log:
        c:\texlive\texmf-local\tex\latex\local\test\
 INFO:  YAML settings read: defaultSettings.yaml
-       Reading defaultSettings.yaml from C:/texlive/2024/bin/windows/defaultSettings.yaml
-       Reading defaultSettings.yaml (2nd attempt) from C:/texlive/2024/bin/windows/../../texmf-dist/scripts/latexindent/defaultSettings.yaml
-       and then, if necessary, C:/texlive/2024/bin/windows/LatexIndent/defaultSettings.yaml
+       Reading defaultSettings.yaml from C:/texlive/2023/bin/windows/defaultSettings.yaml
+       Reading defaultSettings.yaml (2nd attempt) from C:/texlive/2023/bin/windows/../../texmf-dist/scripts/latexindent/defaultSettings.yaml
+       and then, if necessary, C:/texlive/2023/bin/windows/LatexIndent/defaultSettings.yaml
 INFO:  YAML reading settings
-       Home directory is C:\Users\emadz
+       Home directory is C:\Users\Admin
        latexindent.pl didn't find indentconfig.yaml or .indentconfig.yaml
        see all possible locations: https://latexindentpl.readthedocs.io/en/latest/sec-appendices.html#indentconfig-options)
 INFO:  YAML settings read: -y switch

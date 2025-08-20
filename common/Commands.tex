@@ -1,28 +1,14 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% DELIMITERS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-
-% creates a mathoperator \m#2 = #2
-\NewDocumentCommand{\NewMathOpCommand}{sm}{
-    \IfBooleanTF{#1}
-    {\expandafter\DeclareMathOperator* \csname m#2\endcsname{#2}}
-    {\expandafter\DeclareMathOperator \csname m#2\endcsname{#2}}}
-%
-
-
-% create a function type with operator prefix+name.
-\NewDocumentCommand{\NewMathFuncCommand}{O{func}mm}{
-    \expandafter \NewDocumentCommand \csname #2#3\endcsname {sE{_^}{{}{}}m}{
-        \IfBooleanTF{##1}
-        {\IfBlankTF{##4}
-            {\expandafter\ensuremath \csname m#3\endcsname_{##2}^{##3}}
-            { \expandafter \ensuremath \csname #1\endcsname*{\csname m#3\endcsname_{##2}^{##3}\!}{##4}}}
-        {\IfBlankTF{##4}
-            {\expandafter\ensuremath \csname m#3\endcsname_{##2}^{##3}}
-            { \expandafter \ensuremath \csname #1\endcsname{\csname m#3\endcsname_{##2}^{##3}\!}{##4}}}
-    }}
-
-
-% create a paired delimiter
-\NewDocumentCommand{\NewPairDelimCommand}{mmm}{
+\NewDocumentCommand{\DeclarePairedDelimiterCommand}{mmm}{
+    % Defines a new paired delimiter
+    % #1 := Name of the command
+    % #2 := Opening Delimiter
+    % #3 := Closing Delimiter
+    % The command takes a star, an optional value, and a mandatory value
+    % ##1 (star) := If starred the delimiters grow bigger, regardless of the optional value
+    % ##2 (option) := Determines the size of the delimiters in the non-starred case
+    % ##3 (mandatory) := The expression inside the delimiters.
     \expandafter \DeclarePairedDelimiter \csname#1p\endcsname{#2}{#3}
     \expandafter \NewDocumentCommand \csname #1\endcsname {som}{
         \IfBooleanTF{##1}
@@ -39,7 +25,7 @@
                     \delimiterfactor=901
                     \ensuremath{{\expandafter \csname #1p\endcsname*{##3}}}}
                 \endgroup}
-            {            \begingroup
+            {\begingroup
                 \text{\delimitershortfall=5pt
                     \delimiterfactor=901
                     \ensuremath{{\expandafter \csname #1p\endcsname[##2]{##3}}}}
@@ -48,9 +34,18 @@
 
 
 
-% creates a tripled delimiter
-\NewDocumentCommand{\NewTripleDelimCommand}{mmmm}{%
-    \expandafter \DeclarePairedDelimiterX \csname #1t\endcsname[2]{#2}{#4}{##1 \; \delimsize#3 \; \mathopen{}##2}
+\NewDocumentCommand{\DeclareTripleDelimCommand}{mmmm}{
+    % Defines a new tripled delimiter
+    % #1 := Name of the command
+    % #2 := Opening Delimiter
+    % #3 := Middle Delimiter
+    % #4 := Closing Delimiter
+    % The command takes a star, an optional value, and two mandatory values
+    % ##1 (star) := If starred the delimiters grow bigger, regardless of the optional value
+    % ##2 (option) := Determines the size of the delimiters in the non-starred case
+    % ##3 (mandatory) := The expression inside the opening and the middle delimiters.
+    % ##4 (mandatory) := The expression inside the middle and the closing delimiters.
+    \expandafter \DeclarePairedDelimiterX \csname #1t\endcsname[2]{#2}{#4}{##1 \, \delimsize#3 \, \mathopen{}##2}
     \expandafter \NewDocumentCommand \csname #1\endcsname {somm}{
         \IfBooleanTF{##1}
         {
@@ -71,9 +66,51 @@
                     \delimiterfactor=901
                     \ensuremath{{\expandafter \csname #1t\endcsname[##2]{##3}{##4}}}}
                 \endgroup}}}}
+%
+
+\NewDocumentCommand{\DeclareSplitDelimCommand}{mmmmm}{
+    % Defines a new delimiter that can be a pair or triple based on a separator
+    % #1 := Name of the command
+    % #2 := Opening Delimiter
+    % #3 := Middle Delimiter
+    % #4 := Closing Delimiter
+    % #5 := Separator
+    % The command takes a star, an optional value, and two mandatory values
+    % ##1 (star) := If starred the delimiters grow bigger, regardless of the optional value
+    % ##2 (option) := Determines the size of the delimiters in the non-starred case
+    % ##3 (mandatory) := The expression inside the opening and the middle delimiters.
+    % ##4 (mandatory) := The expression inside the middle and the closing delimiters.
+    \DeclarePairedDelimiterCommand{#1p}{#2}{#4}
+    \DeclareTripleDelimCommand{#1t}{#2}{#3}{#4}
+    \expandafter \NewDocumentCommand \csname #1aux\endcsname{somm}{
+        \IfBooleanTF{##1}
+        {\IfNoValueTF{##4}
+            {\expandafter \ensuremath  \csname #1p\endcsname*{##3}}
+            {\expandafter \ensuremath  \csname #1t\endcsname*{##3}{##4}}}
+        {\IfNoValueTF{##2}
+            {\IfNoValueTF{##4}
+                {\expandafter \ensuremath \csname #1p\endcsname{##3}}
+                {\expandafter \ensuremath \csname #1t\endcsname{##3}{##4}}}
+            {\IfNoValueTF{##4}
+                {\expandafter \ensuremath \csname #1p\endcsname[##2]{##3}}
+                {\expandafter \ensuremath \csname #1t\endcsname[##2]{##3}{##4}}}}
+    }
+
+    \expandafter \NewDocumentCommand \csname #1\endcsname {so>{\SplitArgument{1}{#5}}m}{
+        \IfBooleanTF{##1}
+        {\expandafter \ensuremath \csname #1aux\endcsname*##3}
+        {\IfNoValueTF{##2}
+            {\expandafter \ensuremath \csname #1aux\endcsname##3}
+            {\expandafter \ensuremath \csname #1aux\endcsname[##2]##3}}
+    }
+    }
+%
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% FUNCTIONS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 % creates a function type
-\NewDocumentCommand{\NewFuncCommand}{mm}{
+\NewDocumentCommand{\DeclareFunctionCommand}{mm}{
     % name and delimtype
     \expandafter \NewDocumentCommand \csname #1\endcsname {somm}{
         \IfBooleanTF{##1}
@@ -81,8 +118,11 @@
         {\IfNoValueTF{##2}
             {\expandafter \ensuremath  {##3} \expandafter \csname #2\endcsname{##4}}
             {\expandafter \ensuremath  {##3} \expandafter \csname #2\endcsname[##2]{##4}}}}}
+%
+% creates a function type
 
-\NewDocumentCommand{\NewOpFuncCommand}{mmm}{
+
+\NewDocumentCommand{\DeclareOperatorFunctionCommand}{mmm}{
     % name, funcdelimtype, and argdelimtype
     \expandafter \NewDocumentCommand \csname #1\endcsname {somm}{
         \IfBooleanTF{##1}
@@ -91,19 +131,43 @@
             {\expandafter \ensuremath  \csname #2\endcsname{##3} \expandafter \csname #3\endcsname{##4}}
             {\expandafter \ensuremath  \csname #2\endcsname[##2]{##3} \expandafter \csname #3\endcsname[##2]{##4}}}}}
 
-\NewDocumentCommand{\NewDoubleDefDelimCommand}{mmmmmm}{
-    %name maindelims secondarydelim secondarydelimreps
-    \NewPairDelimCommand{#1p}{#2}{#3}
-    \NewTripleDelimCommand{#1t}{#2}{#4}{#3}
-    \expandafter \NewDocumentCommand \csname #1\endcsname {sod#5#6m}{
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% MATH OPERATOR %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\NewDocumentCommand{\DeclareMathOperatorCommand}{sm}{
+    % defines a new math operator
+    \IfBooleanTF{#1}
+    {\expandafter\DeclareMathOperator* \csname m#2\endcsname{#2}}
+    {\expandafter\DeclareMathOperator \csname m#2\endcsname{#2}}}
+%
+
+
+\NewDocumentCommand{\DeclareMathFunctionCommand}{O{func}mm}{
+    % defines a new function from the math operator. 
+    % For uniquness, the second argument counts as prefix.
+    % #1 (optional) := the type of function.
+    % #2 := prefix
+    % #3 := suffix
+    \expandafter \NewDocumentCommand \csname #2#3\endcsname {sE{_^}{{}{}}m}{
         \IfBooleanTF{##1}
-        {\IfNoValueTF{##3}
-            {\expandafter \ensuremath  \csname #1p\endcsname*{##4}}
-            {\expandafter \ensuremath  \csname #1t\endcsname*{##3}{##4}}}
-        {\IfNoValueTF{##2}
-            {\IfNoValueTF{##3}
-                {\expandafter \ensuremath \csname #1p\endcsname{##4}}
-                {\expandafter \ensuremath \csname #1t\endcsname{##3}{##4}}}
-            {\IfNoValueTF{##3}
-                {\expandafter \ensuremath \csname #1p\endcsname[##2]{##4}}
-                {\expandafter \ensuremath \csname #1t\endcsname[##2]{##3}{##4}}}}}}
+        {\IfBlankTF{##4}
+            {\expandafter\ensuremath \csname m#3\endcsname_{##2}^{##3}}
+            { \expandafter \ensuremath \csname #1\endcsname*{\csname m#3\endcsname_{##2}^{##3}\!}{##4}}}
+        {\IfBlankTF{##4}
+            {\expandafter\ensuremath \csname m#3\endcsname_{##2}^{##3}}
+            { \expandafter \ensuremath \csname #1\endcsname{\csname m#3\endcsname_{##2}^{##3}\!}{##4}}}
+    }}
+%
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% MISCELANEOUS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\NewDocumentCommand{\NewProbabilityCommand}{O{\sqaureFunc}mm}{
+    % name, symbol
+    \expandafter \NewDocumentCommand \csname #1\endcsname {sE{_^}{{}{}}m}
+    {
+        \IfBooleanF{##1}{
+
+        }
+    }
+}

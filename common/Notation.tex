@@ -5,34 +5,33 @@
 \DeclarePairedDelimiterX{\opop}[2]{]}{[}{#1,#2}
 
 %pairs
-\NewPairDelimCommand{abs}{\lvert}{\rvert}
-\NewPairDelimCommand{norm}{\lVert}{\rVert}
-\NewPairDelimCommand{floor}{\lfloor}{\rfloor}
-\NewPairDelimCommand{ceil}{\lceil}{\rceil}
-\NewPairDelimCommand{round}{\lfloor}{\rceil}
-\NewPairDelimCommand{angleBracket}{\langle}{\rangle}
-\NewPairDelimCommand{bracket}{(}{)}
-\NewPairDelimCommand{curlyBracket}{\{}{\}}
-\NewPairDelimCommand{squareBracket}{[}{]}
-\NewPairDelimCommand{bra}{\langle}{\rvert}
-\NewPairDelimCommand{ket}{\lvert}{\rangle}
-\NewPairDelimCommand{eval}{.}{\rvert}
+\DeclarePairedDelimiterCommand{abs}{\lvert}{\rvert}
+\DeclarePairedDelimiterCommand{norm}{\lVert}{\rVert}
+\DeclarePairedDelimiterCommand{floor}{\lfloor}{\rfloor}
+\DeclarePairedDelimiterCommand{ceil}{\lceil}{\rceil}
+\DeclarePairedDelimiterCommand{round}{\lfloor}{\rceil}
+\DeclarePairedDelimiterCommand{angleBracket}{\langle}{\rangle}
+\DeclarePairedDelimiterCommand{bracket}{(}{)}
+\DeclarePairedDelimiterCommand{curlyBracket}{\{}{\}}
+\DeclarePairedDelimiterCommand{squareBracket}{[}{]}
+\DeclarePairedDelimiterCommand{bra}{\langle}{\rvert}
+\DeclarePairedDelimiterCommand{ket}{\lvert}{\rangle}
+\DeclarePairedDelimiterCommand{eval}{.}{\rvert}
 
 
 
 %functions
-\NewFuncCommand{func}{bracket}
-\NewFuncCommand{squareFunc}{squareBracket}
-\NewFuncCommand{curlyFunc}{curlyBracket}
-\NewFuncCommand{angleFunc}{angleBracket}
-\NewOpFuncCommand{operatorFunc}{bracket}{bracket}
+\DeclareFunctionCommand{func}{bracket}
+\DeclareFunctionCommand{squareFunc}{squareBracket}
+\DeclareFunctionCommand{curlyFunc}{curlyBracket}
+\DeclareFunctionCommand{angleFunc}{angleBracket}
+\DeclareOperatorFunctionCommand{operatorFunc}{bracket}{bracket}
 
 
 %braket
-\NewTripleDelimCommand{braket}{\langle}{\vert}{\rangle}
+\DeclareTripleDelimCommand{braket}{\langle}{\vert}{\rangle}
 
 
 
 %set
-\NewDoubleDefDelimCommand{set}{\{}{\}}{\vert}{<}{>}
-
+\DeclareSplitDelimCommand{set}{\{}{\vert}{\}}{|}
