@@ -1,24 +1,26 @@
 %\newcommand{\blankSymbol}{\ensuremath{\underbracket[0.5 pt][1 pt]{\ \ }}}
 
-\DeclareMathOperator{\poly}{poly}
-\DeclareMathOperator{\acc}{acc}
-\DeclareMathOperator{\rej}{rej}
+\DeclareMathSymbolCommand{poly}
+\DeclareMathFunctionCommand{}{poly}
+\DeclareMathSymbolCommand[]{acc}
+\DeclareMathSymbolCommand[]{rej}
+\DeclareMathSymbolCommand[]{bin}
+\DeclareMathSymbolCommand[]{query}
 
 
 % commands start with prefix cmp
-\newcommand{\cmpBlank}{\ensuremath{\Delta}}
-\DeclareMathOperatorCommand{DetDec}
-\DeclareMathOperatorCommand{DetAcc}
-\DeclareMathOperatorCommand{NdtDec}
-\DeclareMathOperatorCommand{NdtAcc}
-\DeclareMathOperatorCommand{Time}
-\DeclareMathOperatorCommand{DTime}
-\DeclareMathOperatorCommand{NTime}
-\DeclareMathOperatorCommand{Space}
-\DeclareMathOperatorCommand{DSpace}
-\DeclareMathOperatorCommand{NSpace}
-\DeclareMathOperatorCommand{Univ}
-\DeclareMathOperatorCommand{fin}
+\DeclareMathSymbolCommand{DetDec}
+\DeclareMathSymbolCommand{DetAcc}
+\DeclareMathSymbolCommand{NdtDec}
+\DeclareMathSymbolCommand{NdtAcc}
+\DeclareMathSymbolCommand{Time}
+\DeclareMathSymbolCommand{DTime}
+\DeclareMathSymbolCommand{NTime}
+\DeclareMathSymbolCommand{Space}
+\DeclareMathSymbolCommand{DSpace}
+\DeclareMathSymbolCommand{NSpace}
+\DeclareMathSymbolCommand{Univ}
+\DeclareMathSymbolCommand{fin}
 
 \DeclareMathFunctionCommand{cmp}{DetDec}
 \DeclareMathFunctionCommand{cmp}{DetAcc}
@@ -27,8 +29,19 @@
 \DeclareMathFunctionCommand[squareFunc]{cmp}{Time}
 \DeclareMathFunctionCommand[squareFunc]{cmp}{DTime}
 \DeclareMathFunctionCommand[squareFunc]{cmp}{NTime}
+\DeclareMathFunctionCommand[squareFunc]{cmp}{Space}
+\DeclareMathFunctionCommand[squareFunc]{cmp}{DSpace}
+\DeclareMathFunctionCommand[squareFunc]{cmp}{NSpace}
 
 
-
-\newcommand*{\cmpClass}[1]{\ensuremath{\mathbf{#1}}}
+\newcommand{\cmpBlank}{\ensuremath{\Delta}}
+\newcommand*{\cmpClass}[1]{\textbf{\text{#1}}}
+\newcommand*{\cmpParamClass}[2]{\ensuremath{\squareFunc{\cmpClass{#1}}{#2}}}
 \newcommand*{\cmpProblem}[1]{\ensuremath{\mathit{#1}}}
+\NewDocumentCommand{\cmpDesc}{som}{
+    \IfBooleanTF{#1}
+        {\ensuremath{\angleBracket{#3}}}
+        {\IfNoValueTF{#2}
+            {\ensuremath{\angleBracket{#3}}}
+            {\ensuremath[#2]{\angleBracket{#3}}}}
+}

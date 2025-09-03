@@ -1,12 +1,13 @@
 \documentclass{report}
 \usepackage{common}
-\DeclareMathOperatorCommand{worlf}
+\DeclareMathSymbolCommand{worlf}
 \DeclareMathFunctionCommand{hello}{worlf}
 
 % \DeclareDoubleDefDelimCommand{hi}{(}{\vert}{)}{}
 % \NewPairDelimCommand{test}{\{}{)}
 \begin{document}
     \section{Notation}
+    \(\mworlf {2}\)
     \(\helloworlf{2}\)
     The intervals are \(\clcl{a}{-b},\clop{a}{b},\opcl{a}{b},\opop{a}{b}\), \(-b\) and \(a - b\).
 
@@ -15,8 +16,8 @@
     \(\square\bracket{\bracket*{\bracket{3}}}\square, \square\bracket[\Bigg]{\bracket*{\bracket{3}}}\square\)
     
 
-    \(\eval*{\func{f}{\dfrac{1}{2}}}_2\)
-
+    \(\eval*{\func{\bin}{\dfrac{1}{2}}}_2\)
+    \(\bin\bracket{\frac{1}{2}}\)
 
     \begin{equation*}
         \abs{\bracket{\dfrac{1}{2}}} ,\; \abs*{\bracket{\dfrac{1}{2}}}, \; \abs{\bracket*{\dfrac{1}{2}}},\;  \abs*{\bracket*{\dfrac{1}{2}}}, \; \abs[\Big]{\bracket{\dfrac{1}{2}}}

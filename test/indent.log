@@ -1,7 +1,7 @@
 INFO:  ANSI Code Page: 1252
 INFO:  latexindent.exe version 3.24.4, 2024-07-18, a script to indent .tex files
        latexindent.exe lives here: C:/texlive/2023/bin/windows/
-       Wed Aug 20 02:47:10 2025
+       Sun Aug 24 03:02:40 2025
        Filename: c:/texlive/texmf-local/tex/latex/local/common/__latexindent_temp_Commands.tex
 INFO:  Processing switches:
        -y|--yaml: YAML settings specified via command line

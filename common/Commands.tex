@@ -10,25 +10,25 @@
     % ##2 (option) := Determines the size of the delimiters in the non-starred case
     % ##3 (mandatory) := The expression inside the delimiters.
     \expandafter \DeclarePairedDelimiter \csname#1p\endcsname{#2}{#3}
-    \expandafter \NewDocumentCommand \csname #1\endcsname {som}{
+    \expandafter \NewDocumentCommand\csname #1\endcsname{som}{
         \IfBooleanTF{##1}
         {
             \begingroup
             \text{\delimitershortfall=-1pt
                 \delimiterfactor=1001
-                \ensuremath{{\expandafter \csname #1p\endcsname*{##3}}}}
+                \ensuremath{{\expandafter\csname #1p\endcsname*{##3}}}}
             \endgroup}
         {
             \IfNoValueTF{##2}
             {\begingroup
                 \text{\delimitershortfall=5pt
                     \delimiterfactor=901
-                    \ensuremath{{\expandafter \csname #1p\endcsname*{##3}}}}
+                    \ensuremath{{\expandafter\csname #1p\endcsname*{##3}}}}
                 \endgroup}
             {\begingroup
                 \text{\delimitershortfall=5pt
                     \delimiterfactor=901
-                    \ensuremath{{\expandafter \csname #1p\endcsname[##2]{##3}}}}
+                    \ensuremath{{\expandafter\csname #1p\endcsname[##2]{##3}}}}
                 \endgroup}}}}
 %
 
@@ -110,14 +110,20 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% FUNCTIONS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 % creates a function type
-\NewDocumentCommand{\DeclareFunctionCommand}{mm}{
+\NewDocumentCommand{\DeclareFunctionCommand}{mmO{\cdot}}{
     % name and delimtype
     \expandafter \NewDocumentCommand \csname #1\endcsname {somm}{
-        \IfBooleanTF{##1}
-        {\expandafter \ensuremath  {##3} \expandafter \csname #2\endcsname*{##4}}
-        {\IfNoValueTF{##2}
-            {\expandafter \ensuremath  {##3} \expandafter \csname #2\endcsname{##4}}
-            {\expandafter \ensuremath  {##3} \expandafter \csname #2\endcsname[##2]{##4}}}}}
+        \IfBlankTF{##4}
+        {\IfBooleanTF{##1}
+            {\expandafter \ensuremath  {##3}\expandafter \csname #2\endcsname*{#3}}
+            {\IfNoValueTF{##2}
+                {\expandafter \ensuremath{##3}\expandafter \csname #2\endcsname{#3}}
+                {\expandafter \ensuremath{##3}\expandafter \csname #2\endcsname[##2]{#3}}}}
+        {\IfBooleanTF{##1}
+            {\expandafter \ensuremath##3\expandafter\csname #2\endcsname*{##4}}
+            {\IfNoValueTF{##2}
+                {\expandafter\ensuremath##3\expandafter\csname#2\endcsname{##4}}
+                {\expandafter\ensuremath##3\expandafter\csname#2\endcsname[##2]{##4}}}}}}
 %
 % creates a function type
 
@@ -135,11 +141,9 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% MATH OPERATOR %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-\NewDocumentCommand{\DeclareMathOperatorCommand}{sm}{
-    % defines a new math operator
-    \IfBooleanTF{#1}
-    {\expandafter\DeclareMathOperator* \csname m#2\endcsname{#2}}
-    {\expandafter\DeclareMathOperator \csname m#2\endcsname{#2}}}
+\NewDocumentCommand{\DeclareMathSymbolCommand}{O{m}mO{#2}}{
+    % defines a new math symbol
+    \expandafter\NewDocumentCommand\csname #1#2\endcsname{}{\mathrm{#3}}}
 %
 
 
@@ -149,14 +153,14 @@
     % #1 (optional) := the type of function.
     % #2 := prefix
     % #3 := suffix
-    \expandafter \NewDocumentCommand \csname #2#3\endcsname {sE{_^}{{}{}}m}{
+    \expandafter \NewDocumentCommand\csname #2#3\endcsname{sE{_^}{{}{}}m}{
         \IfBooleanTF{##1}
         {\IfBlankTF{##4}
-            {\expandafter\ensuremath \csname m#3\endcsname_{##2}^{##3}}
-            { \expandafter \ensuremath \csname #1\endcsname*{\csname m#3\endcsname_{##2}^{##3}\!}{##4}}}
+            {\expandafter\ensuremath\csname m#3\endcsname_{##2}^{##3}}
+            { \expandafter\ensuremath\csname #1\endcsname*{\csname m#3\endcsname_{##2}^{##3}}{##4}}}
         {\IfBlankTF{##4}
-            {\expandafter\ensuremath \csname m#3\endcsname_{##2}^{##3}}
-            { \expandafter \ensuremath \csname #1\endcsname{\csname m#3\endcsname_{##2}^{##3}\!}{##4}}}
+            {\expandafter\ensuremath\csname m#3\endcsname_{##2}^{##3}}
+            { \expandafter\ensuremath\csname #1\endcsname{\csname m#3\endcsname_{##2}^{##3}}{##4}}}
     }}
 %
 
