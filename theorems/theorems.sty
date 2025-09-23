@@ -1,0 +1,218 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{theorems}
+
+\RequirePackage[thmmarks]{ntheorem}
+\RequirePackage[colorlinks,linkcolor=magenta,citecolor=green]{hyperref}
+\RequirePackage[nameinlink]{cleveref}
+\RequirePackage{enumitem}
+\RequirePackage{xparse}
+
+
+\ExplSyntaxOn
+\NewDocumentCommand{\DeclareTheoremEnvironment}{mmmm}
+  {
+   \tl_new:c { g_tuple_#1_tl }
+   \tl_gset:cn { g_tuple_#1_tl } { {#2} {#3} {#4} }
+  }
+\DeclareExpandableDocumentCommand{\extractfromtuple}{mm}
+  {
+      \tl_item:cn { g_tuple_#1_tl } { #2-1 }
+  }
+\ExplSyntaxOff
+
+\DeclareTheoremEnvironment{theorem}{Theorem}{theorem}{theorems}
+\DeclareTheoremEnvironment{corollary}{}{}{}
+\DeclareTheoremEnvironment{lemma}{}{}{}
+\DeclareTheoremEnvironment{proposition}{}{}{}
+\DeclareTheoremEnvironment{example}{}{}{}
+\DeclareTheoremEnvironment{remark}{}{}{}
+\DeclareTheoremEnvironment{definition}{}{}{}
+\DeclareTheoremEnvironment{note}{}{}{}
+\DeclareTheoremEnvironment{proof}{}{}{}
+\DeclareTheoremEnvironment{prooflemma}{}{}{}
+\DeclareTheoremEnvironment{solution}{}{}{}
+\DeclareTheoremEnvironment{result}{}{}{}
+
+\DeclareOption{persian}{
+    % \DeclareTheoremEnvironment{theorem}{قضیه}{قضیه‌ی}{قضیه‌های}
+    \DeclareTheoremEnvironment{corollary}{}{}{}
+    \DeclareTheoremEnvironment{lemma}{}{}{}
+    \DeclareTheoremEnvironment{proposition}{}{}{}
+    \DeclareTheoremEnvironment{example}{}{}{}
+    \DeclareTheoremEnvironment{remark}{}{}{}
+    \DeclareTheoremEnvironment{definition}{}{}{}
+    \DeclareTheoremEnvironment{note}{}{}{}
+    \DeclareTheoremEnvironment{proof}{}{}{}
+    \DeclareTheoremEnvironment{prooflemma}{}{}{}
+    \DeclareTheoremEnvironment{solution}{}{}{}
+    \DeclareTheoremEnvironment{result}{}{}{}
+
+    \newcommand{\crefrangeconjunction}{\,تا\,}
+    \newcommand{\crefpairconjunction}{\,و\,}
+
+%     \makeatletter
+
+% 	\newcommand*{\ProblemEnums}[1]{
+% 	\expandafter\@ProblemEnums\csname c@#1\endcsname%
+% }
+% 	\renewcommand*{\@ProblemEnums}[1]{%
+% 		\ifcase#1\or الف) \or ب) \or ج) \or د) \or هـ) \or و) \or ز) \or ح)
+% 		\or ط) \or ی) \or ک) \or ل) \or م) \or ن) \or س) \or ع) \or ف) \or ص) \or ق) \or ر) \or ش) \or ت) \or ث) \or خ) \or ذ) \or ض) \or ظ) \or غ)
+% 		\else\@ctrerr\fi%
+% 	} \fi
+	
+%     \AddEnumerateCounter{\ProblemEnums}{\@ProblemEnums}{0}
+%     \makeatother
+
+%     \newlist{problem}{enumerate}{2}
+%     \setlist[problem,1]{wide,abelindent= 2mm, label={\Large پرسش \arabic*}}
+%     \setlist[problem,2]{wide,labelindent = \parindent + 10mm, label={\ProblemEnums*}}
+}
+\DeclareOption{english}{
+
+
+    % \newlist{problem}{enumerate}{2}
+    % \setlist[problem,1]{wide,labelindent= 2mm, label={\textbf{ Problem \arabic*.}}}
+    % \setlist[problem,2]{wide,labelindent = \parindent , label={\alph*)}}
+}
+\DeclareOption*{\PackageWarning{theorems}{Unknown ‘\CurrentOption’}}
+\ProcessOptions\relax
+
+
+
+\newtheorem{otheorem}{Theorem}
+\newtheorem{oexample}{Example}
+
+
+% \makeatletter
+% \@ifclassloaded{book}
+% {
+% 	\renewcommand{\theotheorem}{\thechapter \@SepMark\arabic{otheorem}} 
+% 	\renewcommand{\theoexample}{\thechapter \@SepMark\arabic{oexample}} 
+
+% }{
+% 	\renewcommand{\theotheorem}{\arabic{otheorem}} 
+% 	\renewcommand{\theoexample}{\arabic{oexample}} 
+
+% }
+% \makeatother
+
+\makeatletter
+\@ifclassloaded{article}
+{
+    
+    \renewtheorem{otheorem}{Theorem}
+    
+    \renewtheorem{oexample}{Example}
+}
+{
+    \@ifclassloaded{book}
+    {
+        \renewtheorem{otheorem}{Theorem}[chapter]
+        \renewtheorem{oexample}{Example}[chapter]
+    }
+    {
+        \renewtheorem{otheorem}{Theorem}	
+        \renewtheorem{oexample}{Example}
+    }
+}
+\makeatother
+
+
+\theoremseparator{.}
+\theoremsymbol{}
+\theorembodyfont{\itshape}
+\theoremheaderfont{\normalfont\bfseries}
+\theoremstyle{plain}
+%\theoremstyle{theorem}
+\newtheorem{theorem}[otheorem]{{\extractfromtuple{theorem}{2}}}
+\newtheorem{corollary}[otheorem]{{\extractfromtuple{corollary}{1}}}
+\newtheorem{lemma}[otheorem]{\extractfromtuple{lemma}{1}}
+\newtheorem{proposition}[otheorem]{\extractfromtuple{proposition}{1}}
+\newtheorem{claim}[otheorem]{\extractfromtuple{claim}{1}}
+
+
+\theoremseparator{.}
+\theoremsymbol{}
+\theorembodyfont{\upshape}
+\theoremheaderfont{\normalfont\bfseries}
+\theoremstyle{plain}
+\newtheorem{remark}{\extractfromtuple{remark}{2}}
+\newtheorem{example}[oexample]{\extractfromtuple{example}{2}}
+\newtheorem{definition}{\extractfromtuple{definition}{2}}
+
+
+
+\theoremseparator{:}
+\theoremsymbol{}
+\theorembodyfont{\upshape}
+\theoremheaderfont{\normalfont\bfseries}
+\theoremstyle{nonumberplain}
+\newtheorem{comment}{\extractfromtuple{comment}{2}}
+% \newtheorem{observation}{\extractfromtuple{observation}{2}}
+% \newtheorem{intuition}{دریافت}
+\newtheorem{note}{\extractfromtuple{note}{2}}
+
+
+\theoremseparator{.}
+\theoremsymbol{{\ensuremath{\blacksquare}}}
+\theorembodyfont{\upshape}
+\theoremheaderfont{\itshape}
+\theoremstyle{nonumberplain}
+\newtheorem{proof}{\extractfromtuple{proof}{2}}
+\theoremsymbol{{\ensuremath{\square}}}
+\newtheorem{prooflemma}{\extractfromtuple{prooflemma}{2}}
+\theoremsymbol{{\ensuremath{\triangleright}}}
+\newtheorem{solution}{\extractfromtuple{solution}{2}}
+
+
+
+
+\crefname{theorem}{{\extractfromtuple{theorem}{2}}}{{\extractfromtuple{theorem}{3}}}
+\crefname{example}{\extractfromtuple{example}{1}}{\extractfromtuple{example}{2}}
+\crefname{lemma}{\extractfromtuple{lemma}{1}}{\extractfromtuple{lemma}{2}}
+\crefname{proposition}{\extractfromtuple{proposition}{1}}{\extractfromtuple{proposition}{2}}
+% \crefname{example}{نمونه‌ی}{نمونه‌ها‌ی}
+% \crefname{corollary}{پی‌آمد}{پی‌آمدها‌ی}
+% \crefname{lemma}{لم}{لم‌ها‌ی}
+% \crefname{proposition}{گزاره‌ی}{گزاره‌ها‌ی}
+% \crefname{remark}{ملاحظه‌ی}{ملاحظات}
+% \crefname{definition}{تعریف}{تعریف‌ها‌ی}
+% \crefname{note}{نکته‌ی}{نکته‌های}
+% \crefname{equation}{برابری}{برابری‌های}
+% \crefname{algorithm}{الگوریتم}{الگوریتم‌های}
+% \crefname{section}{بخش}{بخش‌های}
+% \crefname{figure}{شکل}{شکل‌های}
+% \crefname{proof}{برهان}{برهان‌های}
+
+
+% \newcommand{\updatecref}[2]{
+% 	\expandafter\let\csname old#1\expandafter\endcsname\csname #1\endcsname
+%    \expandafter\renewcommand\csname#1\endcsname{\crefalias{#2}{#1}
+%    \csname old#1\endcsname}
+	
+% }
+
+% \updatecref{theorem}{otheorem}
+% \updatecref{lemma}{otheorem}
+% \updatecref{corollary}{otheorem}
+% \updatecref{proposition}{otheorem}
+% \updatecref{claim}{otheorem}
+% \updatecref{remark}{oexample}
+% \updatecref{example}{oexample}
+
+
+
+
+
+% \let\itemorig\item    % Create a copy of the original \item
+
+% \makeatletter
+% \def\myitem{%
+% 	\@ifnextchar[ \@myitem{\@noitemargtrue\@myitem[\@itemlabel]}}
+% \def\@myitem[#1]{\itemorig[#1]\mbox{}\par}
+% \makeatother
+
+
+% \setlist[1]{labelindent=\parindent}
+
