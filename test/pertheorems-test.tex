@@ -1,0 +1,105 @@
+\documentclass[12pt]{book}
+
+
+\usepackage[persian]{theorems}
+\usepackage{xepersian}
+\settextfont{XBNiloofar}
+% \usepackage[nameinlink]{cleveref}
+
+%  tuplename, cref, cref, plural
+
+\begin{document}
+    \chapter{Greeting}
+    \chapter{Bye}
+    \section{Hi}\label{sec:ji}
+    \cref{sec:ji}
+    hi
+    \GetTuple{thm}{3}
+
+    \begin{theorem}\label{thm:one}
+        fdf
+    \end{theorem}
+
+    \begin{theorem}\label{thm:two}
+        df
+    \end{theorem}
+    \section{Bye}
+    \cref{thm:one}, but \cref{thm:one,thm:two}, \crefrange{thm:one}{thm:two}
+    \begin{proposition}\label{prp:one}
+        fd
+    \end{proposition}
+    \cref{prp:one} and \cref{prp:one}
+
+    \begin{lemma}\label{lmm:hi}
+        hi
+    \end{lemma}
+
+    \cref{lmm:hi}
+
+    \begin{proof}
+        dfsd
+    \end{proof}
+
+    \begin{prooflemma}
+    cvidfjiofdj
+    \end{prooflemma}
+
+    \begin{equation}\label{eq:one}
+        s = 1 
+    \end{equation}
+    داریم که
+    \cref{eq:one}
+
+
+    \newpage 
+    پاییز، فصلی است پر از رنگ و آرامش. برگ‌ها یکی‌یکی از شاخه‌ها جدا می‌شوند و فرشی زرد و نارنجی بر زمین می‌سازند. نسیم خنک، بوی خاک باران‌خورده را در هوا می‌پراکند و دل را به آرامشی عمیق دعوت می‌کند. در این فصل، طبیعت با زبان رنگ‌ها سخن می‌گوید و هر روز چشم‌اندازی تازه پیش روی ما می‌گذارد.
+
+    پاییز، فصلی است پر از رنگ و آرامش. برگ‌ها یکی‌یکی از شاخه‌ها جدا می‌شوند و فرشی زرد و نارنجی بر زمین می‌سازند. نسیم خنک، بوی خاک باران‌خورده را در هوا می‌پراکند و دل را به آرامشی عمیق دعوت می‌کند. در این فصل، طبیعت با زبان رنگ‌ها سخن می‌گوید و هر روز چشم‌اندازی تازه پیش روی ما می‌گذارد.
+    \cref{lmm:hi}
+    \begin{lemma}
+        
+    \end{lemma}
+
+    \begin{problem}
+    \item \label{prb:one} درود بر شما
+        \begin{problem}
+            \item 
+            پاییز، فصلی است پر از رنگ و آرامش. برگ‌ها یکی‌یکی از شاخه‌ها جدا می‌شوند و فرشی زرد و نارنجی بر زمین می‌سازند. نسیم خنک، بوی خاک باران‌خورده را در هوا می‌پراکند و دل را به آرامشی عمیق دعوت می‌کند. در این فصل، طبیعت با زبان رنگ‌ها سخن می‌گوید و هر روز چشم‌اندازی تازه پیش روی ما می‌گذارد.
+            \item fdswfkw
+            \item fswe
+            \item fswe
+            \item fswe
+            \item fswe
+            \item fswe
+            \item fswe
+            \item fswe
+            \item fswe
+            \item fswe
+            \item fswe
+            \item fswe
+            \item fswe
+            \item fswe
+            \item fswe
+            \item fswe
+            \item fswe
+            \item fswe
+            \item fswe
+            \item fswe
+            \item fswe
+            \item fswe
+            \item fswe
+            \item fswe
+            \item fswe
+            \item fswe
+            \item fswe
+            \item fswe
+            \item fswe
+            \item fswe
+            \item fswe \label{subprb:32}
+        \end{problem}
+    \item 
+    \end{problem}
+    \cref{prb:one}
+    \cref{subprb:32}
+
+\end{document}

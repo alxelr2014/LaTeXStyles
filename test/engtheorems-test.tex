@@ -1,0 +1,99 @@
+\documentclass[12pt]{book}
+
+
+\usepackage[english]{theorems}
+
+% \usepackage{xepersian}
+% \settextfont{XBNiloofar}
+% \usepackage[nameinlink]{cleveref}
+
+%  tuplename, cref, cref, plural
+
+\begin{document}
+    \chapter{Greeting}
+    \chapter{Bye}
+    \section{Hi}\label{sec:ji}
+    \cref{sec:ji}
+    hi
+    \GetTuple{thm}{3}
+
+    \begin{theorem}\label{thm:one}
+        fdf
+    \end{theorem}
+
+    \begin{theorem}\label{thm:two}
+        df
+    \end{theorem}
+    \section{Bye}
+    \cref{thm:one}, but \cref{thm:one,thm:two}, \crefrange{thm:one}{thm:two}
+    \begin{proposition}\label{prp:one}
+        fd
+    \end{proposition}
+    \cref{prp:one} and \Cref{prp:one}
+
+    \begin{lemma}\label{lmm:hi}
+        hi
+    \end{lemma}
+
+    \cref{lmm:hi}
+
+    \begin{proof}
+        dfsd
+    \end{proof}
+
+    \begin{prooflemma}
+    cvidfjiofdj
+    \end{prooflemma}
+
+    \begin{equation}\label{eq:one}
+        s = 1 
+    \end{equation}
+we have    \Cref{eq:one}
+
+
+    \newpage 
+    Spring is the season of renewal and hope. The trees bloom with fresh green leaves, flowers paint the fields with vibrant colors, and the air is filled with the gentle songs of birds. It is a time when nature awakens, reminding us that every ending is followed by a beautiful new beginning.
+
+    Spring is the season of renewal and hope. The trees bloom with fresh green leaves, flowers paint the fields with vibrant colors, and the air is filled with the gentle songs of birds. It is a time when nature awakens, reminding us that every ending is followed by a beautiful new beginning.
+    \cref{lmm:hi}
+    \begin{lemma}
+        
+    \end{lemma}
+
+    \begin{problem}
+    \item \label{prb:one} Hello
+        \begin{problem}
+            \item 
+            Spring is the season of renewal and hope. The trees bloom with fresh green leaves, flowers paint the fields with vibrant colors, and the air is filled with the gentle songs of birds. It is a time when nature awakens, reminding us that every ending is followed by a beautiful new beginning.
+            \item fdswfkw
+            \item fswe
+            \item fswe
+            \item fswe
+            \item fswe
+            \item fswe
+            \item fswe
+            \item fswe
+            \item fswe
+            \item fswe
+            \item fswe
+            \item fswe
+            \item fswe
+            \item fswe
+            \item fswe
+            \item fswe
+            \item fswe
+            \item fswe
+            \item fswe
+            \item fswe
+            \item fswe
+            \item fswe
+            \item fswe
+            \item fswe
+            \item fswe \label{subprb:32}
+        \end{problem}
+    \item 
+    \end{problem}
+    \Cref{prb:one}
+    \cref{subprb:32}
+
+\end{document}

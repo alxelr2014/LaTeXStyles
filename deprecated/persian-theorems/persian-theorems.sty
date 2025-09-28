@@ -1,0 +1,120 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{persian-theorems}
+
+\RequirePackage{amsmath,amssymb}
+\RequirePackage{biditools}
+\RequirePackage{enumitem}
+\RequirePackage{xparse}
+\RequirePackage[thmmarks,amsmath]{ntheorem}
+\RequirePackage[colorlinks,linkcolor=magenta,citecolor=green]{hyperref}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% TUPLE COMMANDS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\ExplSyntaxOn
+\NewDocumentCommand{\DeclareEnvironmentTuple}{mmmmm}
+  {
+   \tl_new:c { g_tuple_#1_tl }
+   \tl_gset:cn { g_tuple_#1_tl } { {#2} {#3} {#4} {#5} }
+  }
+\DeclareExpandableDocumentCommand{\GetTuple}{mm}
+  {
+      \tl_item:cn { g_tuple_#1_tl } { #2 }
+  }
+\ExplSyntaxOff
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% THEOREM NAME %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\NewDocumentCommand{\SetPersianTheoremName}{}{
+	\DeclareEnvironmentTuple{thm}{theorem}{قضیه}{قضیه‌ی}{قضیه‌های}
+	\DeclareEnvironmentTuple{crl}{corollary}{پی‌آمد}{پی‌آمد}{پی‌آمد‌های}
+	\DeclareEnvironmentTuple{lmm}{lemma}{لم}{لم}{لم‌های}
+	\DeclareEnvironmentTuple{prp}{proposition}{گزاره}{گزاره‌ی}{گزاره‌های}
+	\DeclareEnvironmentTuple{exm}{example}{نمونه}{نمونه‌ی}{نمونه‌های}
+	\DeclareEnvironmentTuple{rmk}{remark}{بررسی}{بررسی}{بررسی‌های}
+	\DeclareEnvironmentTuple{def}{definition}{تعریف}{تعریف}{تعریف‌های}
+	\DeclareEnvironmentTuple{not}{note}{نکته}{نکته‌ی}{نکته‌های}
+	\DeclareEnvironmentTuple{cmt}{comment}{یادداشت}{یادداشت}{یادداشت‌های}
+	\DeclareEnvironmentTuple{prf}{proof}{برهان}{برهان}{برهان‌های}
+	\DeclareEnvironmentTuple{prl}{prooflemma}{برهان}{برهان}{برهان‌های}
+	\DeclareEnvironmentTuple{sol}{solution}{پاسخ}{پاسخ}{پاسخ‌های}
+	\DeclareEnvironmentTuple{prb}{harfi}{پرسش}{پرسش}{پرسش‌های}
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% THEOREM STYLE %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\NewDocumentCommand{\SetTheoremStyle}{}{
+	\newtheorem{othm}{othm}[section]
+	\newtheorem{oexm}{oexm}[section]
+	\newtheorem{odef}{odef}[section]
+	\theoremseparator{.}
+	\theoremsymbol{}
+	\theorembodyfont{\itshape}
+	\theoremheaderfont{\normalfont\bfseries}
+	\theoremstyle{plain}
+	\newtheorem{\GetTuple{thm}{1}}[othm]{\GetTuple{thm}{2}}
+	\newtheorem{\GetTuple{crl}{1}}[othm]{\GetTuple{crl}{2}}
+	\newtheorem{\GetTuple{lmm}{1}}[othm]{\GetTuple{lmm}{2}}
+	\newtheorem{\GetTuple{prp}{1}}[othm]{\GetTuple{prp}{2}}
+
+	\theorembodyfont{\upshape}
+	\newtheorem{\GetTuple{rmk}{1}}[oexm]{\GetTuple{rmk}{2}}
+	\newtheorem{\GetTuple{exm}{1}}[oexm]{\GetTuple{exm}{2}}
+	\newtheorem{\GetTuple{def}{1}}[odef]{\GetTuple{def}{2}}
+
+	\theoremseparator{:}
+	\theoremstyle{nonumberplain}
+	\newtheorem{\GetTuple{not}{1}}[oexm]{\GetTuple{not}{2}}
+	\newtheorem{\GetTuple{cmt}{1}}[oexm]{\GetTuple{cmt}{2}}
+
+
+	\theoremseparator{.}
+	\theoremsymbol{{\ensuremath{\blacksquare}}}
+	\theoremheaderfont{\itshape}
+	\newtheorem{\GetTuple{prf}{1}}{\GetTuple{prf}{2}}
+	\theoremsymbol{{\ensuremath{\square}}}
+	\newtheorem{\GetTuple{prl}{1}}{\GetTuple{prl}{2}}
+	\theoremsymbol{{\ensuremath{\triangleright}}}
+	\newtheorem{\GetTuple{sol}{1}}{\GetTuple{sol}{2}}
+}
+
+\NewDocumentCommand{\SetProblemStyle}{}{
+	\newlist{problem}{enumerate}{2}
+	\setlist[problem,1]{wide,labelindent=0pt,label={\textbf{{\GetTuple{prb}{2}} \arabic*. }}, ref  ={\arabic*}}
+	\setlist[problem,2]{wide,label={\csname \GetTuple{prb}{1}\endcsname*)}, ref= \theproblemi.~{\csname \GetTuple{prb}{1}\endcsname*)}}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% THEOREM CROSS-REFERENCE %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\NewDocumentCommand{\SetCleverefStyle}{}{
+	\crefname{\GetTuple{thm}{1}}{\GetTuple{thm}{3}}{\GetTuple{thm}{4}}
+	\crefname{\GetTuple{crl}{1}}{\GetTuple{crl}{3}}{\GetTuple{crl}{4}}
+	\crefname{\GetTuple{lmm}{1}}{\GetTuple{lmm}{3}}{\GetTuple{lmm}{4}}
+	\crefname{\GetTuple{prp}{1}}{\GetTuple{prp}{3}}{\GetTuple{prp}{4}}
+	\crefname{\GetTuple{rmk}{1}}{\GetTuple{rmk}{3}}{\GetTuple{rmk}{4}}
+	\crefname{\GetTuple{exm}{1}}{\GetTuple{exm}{3}}{\GetTuple{exm}{4}}
+	\crefname{\GetTuple{def}{1}}{\GetTuple{def}{3}}{\GetTuple{def}{4}}
+	\crefname{\GetTuple{not}{1}}{\GetTuple{not}{3}}{\GetTuple{not}{4}}
+	\crefname{\GetTuple{cmt}{1}}{\GetTuple{cmt}{3}}{\GetTuple{cmt}{4}}
+	\crefname{\GetTuple{prf}{1}}{\GetTuple{prf}{3}}{\GetTuple{prf}{4}}
+	\crefname{\GetTuple{prl}{1}}{\GetTuple{prl}{3}}{\GetTuple{prl}{4}}
+	\crefname{\GetTuple{sol}{1}}{\GetTuple{sol}{3}}{\GetTuple{sol}{4}}
+}
+
+\NewDocumentCommand{\SetExtraPersianCleveref}{}{
+	\crefname{section}{بخش}{بخش‌های}
+	\crefname{figure}{شکل}{شکل‌های}
+	\crefname{equation}{برابری}{برابری‌های}
+	\crefname{algorithm}{الگوریتم}{الگوریتم‌های}
+	}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% RUN COMMANDS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\bidi@patch@AfterPackage{xepersian}{\SetPersianTheoremName{}}
+\bidi@patch@AfterPackage{xepersian}{\SepMark{-}}
+\bidi@patch@AfterPackage{xepersian}{\SetTheoremStyle{}}
+\bidi@patch@AfterPackage{xepersian}{\usepackage[nameinlink]{cleveref}}
+\bidi@patch@AfterPackage{xepersian}{\newcommand{\crefrangeconjunction}{\ تا\ }}
+\bidi@patch@AfterPackage{xepersian}{\newcommand{\crefpairconjunction}{\ و\ }}
+\bidi@patch@AfterPackage{xepersian}{\SetCleverefStyle{}}
+\bidi@patch@AfterPackage{xepersian}{\SetExtraPersianCleveref{}}
+\bidi@patch@AfterPackage{xepersian}{\crefformat{problemi}{#2{\GetTuple{prb}{3}} #1#3}}
+\bidi@patch@AfterPackage{xepersian}{\crefformat{problemii}{#2{\GetTuple{prb}{3}} #1#3}}
+\bidi@patch@AfterPackage{xepersian}{\SetProblemStyle{}}
