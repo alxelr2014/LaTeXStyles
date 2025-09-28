@@ -1,17 +1,51 @@
-\documentclass{article}
+\documentclass[12pt]{book}
 
-\usepackage[english]{theorems}
+
+\usepackage[persian]{theorems}
+\usepackage{xepersian}
+\settextfont{XBNiloofar}
+
+%  tuplename, cref, cref, plural
 
 \begin{document}
+    \chapter{Greeting}
+    \chapter{Bye}
+    \section{Hi}
+
     hi
+
     \begin{theorem}\label{thm:one}
         fdf
     \end{theorem}
 
-    \begin{theorem}
+    \begin{theorem}\label{thm:two}
         df
     \end{theorem}
-    \cref{thm:one} and \Cref{thm:one} \extractfromtuple{theorem}{1}
+    \section{Bye}
+    \ref{thm:one}, but \ref{thm:one} \ref{thm:two}, 
+    \begin{proposition}\label{prp:one}
+        fd
+    \end{proposition}
+    \ref{prp:one} and \ref{prp:one}
 
-   
+    \begin{lemma}\label{lmm:hi}
+        hi
+    \end{lemma}
+
+    \ref{lmm:hi}
+
+    \begin{proof}
+        dfsd
+    \end{proof}
+
+    \begin{prooflemma}
+    cvidfjiofdj
+    \end{prooflemma}
+
+    \begin{equation}\label{eq:one}
+        s = 1 
+    \end{equation}
+    داریم که
+    \ref{eq:one}
+
 \end{document}

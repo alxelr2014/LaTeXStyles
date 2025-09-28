@@ -1,54 +1,85 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{theorems}
 
-\RequirePackage[thmmarks]{ntheorem}
-\RequirePackage[colorlinks,linkcolor=magenta,citecolor=green]{hyperref}
-\RequirePackage[nameinlink]{cleveref}
 \RequirePackage{enumitem}
 \RequirePackage{xparse}
+\RequirePackage{amsmath,amssymb}
+\RequirePackage{biditools}
+\RequirePackage[thmmarks]{ntheorem}
+\RequirePackage[colorlinks,linkcolor=magenta,citecolor=green]{hyperref}
+% \RequirePackage{xepersian}
+% \RequirePackage[nameinlink]{cleveref}
 
 
 \ExplSyntaxOn
-\NewDocumentCommand{\DeclareTheoremEnvironment}{mmmm}
+\NewDocumentCommand{\DeclareEnvironmentTuple}{mmmmm}
   {
    \tl_new:c { g_tuple_#1_tl }
-   \tl_gset:cn { g_tuple_#1_tl } { {#2} {#3} {#4} }
+   \tl_gset:cn { g_tuple_#1_tl } { {#2} {#3} {#4} {#5} }
   }
-\DeclareExpandableDocumentCommand{\extractfromtuple}{mm}
+\DeclareExpandableDocumentCommand{\GetTuple}{mm}
   {
-      \tl_item:cn { g_tuple_#1_tl } { #2-1 }
+      \tl_item:cn { g_tuple_#1_tl } { #2 }
   }
 \ExplSyntaxOff
 
-\DeclareTheoremEnvironment{theorem}{Theorem}{theorem}{theorems}
-\DeclareTheoremEnvironment{corollary}{}{}{}
-\DeclareTheoremEnvironment{lemma}{}{}{}
-\DeclareTheoremEnvironment{proposition}{}{}{}
-\DeclareTheoremEnvironment{example}{}{}{}
-\DeclareTheoremEnvironment{remark}{}{}{}
-\DeclareTheoremEnvironment{definition}{}{}{}
-\DeclareTheoremEnvironment{note}{}{}{}
-\DeclareTheoremEnvironment{proof}{}{}{}
-\DeclareTheoremEnvironment{prooflemma}{}{}{}
-\DeclareTheoremEnvironment{solution}{}{}{}
-\DeclareTheoremEnvironment{result}{}{}{}
+\newtheorem{othm}{othm}[section]
+\newtheorem{oexm}{oexm}[section]
+\newtheorem{odef}{odef}[section]
 
 \DeclareOption{persian}{
-    % \DeclareTheoremEnvironment{theorem}{قضیه}{قضیه‌ی}{قضیه‌های}
-    \DeclareTheoremEnvironment{corollary}{}{}{}
-    \DeclareTheoremEnvironment{lemma}{}{}{}
-    \DeclareTheoremEnvironment{proposition}{}{}{}
-    \DeclareTheoremEnvironment{example}{}{}{}
-    \DeclareTheoremEnvironment{remark}{}{}{}
-    \DeclareTheoremEnvironment{definition}{}{}{}
-    \DeclareTheoremEnvironment{note}{}{}{}
-    \DeclareTheoremEnvironment{proof}{}{}{}
-    \DeclareTheoremEnvironment{prooflemma}{}{}{}
-    \DeclareTheoremEnvironment{solution}{}{}{}
-    \DeclareTheoremEnvironment{result}{}{}{}
+    %  tuplename, envname, printname singluar, plural
+    \DeclareEnvironmentTuple{thm}{theorem}{قضیه}{قضیه‌ی}{قضیه‌های}
+    \DeclareEnvironmentTuple{crl}{corollary}{پی‌آمد}{پی‌آمد}{پی‌آمد‌های}
+    \DeclareEnvironmentTuple{lmm}{lemma}{لم}{لم}{لم‌های}
+    \DeclareEnvironmentTuple{prp}{proposition}{گزاره}{گزاره‌ی}{گزاره‌های}
+    \DeclareEnvironmentTuple{exm}{example}{نمونه}{نمونه‌ی}{نمونه‌های}
+    \DeclareEnvironmentTuple{rmk}{remark}{بررسی}{بررسی}{بررسی‌های}
+    \DeclareEnvironmentTuple{def}{definition}{تعریف}{تعریف}{تعریف‌های}
+    \DeclareEnvironmentTuple{not}{note}{نکته}{نکته‌ی}{نکته‌های}
+    \DeclareEnvironmentTuple{cmt}{comment}{یادداشت}{یادداشت}{یادداشت‌های}
+    \DeclareEnvironmentTuple{prf}{proof}{برهان}{برهان}{برهان‌های}
+    \DeclareEnvironmentTuple{prl}{prooflemma}{برهان}{برهان}{برهان‌های}
+    \DeclareEnvironmentTuple{sol}{solution}{پاسخ}{پاسخ}{پاسخ‌های}
 
-    \newcommand{\crefrangeconjunction}{\,تا\,}
-    \newcommand{\crefpairconjunction}{\,و\,}
+    % \newcommand{\crefrangeconjunction}{\,تا\,}
+    % \newcommand{\crefpairconjunction}{\,و\,}
+
+
+    \bidi@patch@AfterPackage{xepersian}{{
+        \SepMark{-}
+        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% THEOREM STYLE %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+        \theoremseparator{.}
+        \theoremsymbol{}
+        \theorembodyfont{\itshape}
+        \theoremheaderfont{\normalfont\bfseries}
+        \theoremstyle{plain}
+        \newtheorem{\GetTuple{thm}{1}}[othm]{\GetTuple{thm}{2}}
+        \newtheorem{\GetTuple{crl}{1}}[othm]{\GetTuple{crl}{2}}
+        \newtheorem{\GetTuple{lmm}{1}}[othm]{\GetTuple{lmm}{2}}
+        \newtheorem{\GetTuple{prp}{1}}[othm]{\GetTuple{prp}{2}}
+
+        \theorembodyfont{\upshape}
+        \newtheorem{\GetTuple{rmk}{1}}[oexm]{\GetTuple{rmk}{2}}
+        \newtheorem{\GetTuple{exm}{1}}[oexm]{\GetTuple{exm}{2}}
+        \newtheorem{\GetTuple{def}{1}}[odef]{\GetTuple{def}{2}}
+
+        \theoremseparator{:}
+        \theoremstyle{nonumberplain}
+        \newtheorem{\GetTuple{not}{1}}[oexm]{\GetTuple{not}{2}}
+        \newtheorem{\GetTuple{cmt}{1}}[oexm]{\GetTuple{cmt}{2}}
+
+
+        \theoremseparator{.}
+        \theoremsymbol{{\ensuremath{\blacksquare}}}
+        \theoremheaderfont{\itshape}
+        \newtheorem{\GetTuple{prf}{1}}{\GetTuple{prf}{2}}
+        \theoremsymbol{{\ensuremath{\square}}}
+        \newtheorem{\GetTuple{prl}{1}}{\GetTuple{prl}{2}}
+        \theoremsymbol{{\ensuremath{\triangleright}}}
+        \newtheorem{\GetTuple{sol}{1}}{\GetTuple{sol}{2}}}
+    }
+    % \crefname{equation}{برابری}{برابری‌های}
 
 %     \makeatletter
 
@@ -70,18 +101,61 @@
 }
 \DeclareOption{english}{
 
+    %  tuplename, envname, printname singluar, plural
+    \DeclareEnvironmentTuple{thm}{theorem}{Theorem}{theorem}{theorems}
+    \DeclareEnvironmentTuple{crl}{corollary}{Corollary}{corollary}{corollaries}
+    \DeclareEnvironmentTuple{lmm}{lemma}{Lemma}{lemma}{lemmata}
+    \DeclareEnvironmentTuple{prp}{proposition}{Proposition}{proposition}{propositions}
+    \DeclareEnvironmentTuple{exm}{example}{Example}{example}{examples}
+    \DeclareEnvironmentTuple{rmk}{remark}{Remark}{remark}{remarks}
+    \DeclareEnvironmentTuple{def}{definition}{Definition}{definition}{definitions}
+    \DeclareEnvironmentTuple{not}{note}{Note}{note}{notes}
+    \DeclareEnvironmentTuple{cmt}{comment}{Comment}{comment}{Comments}
+    \DeclareEnvironmentTuple{prf}{proof}{Proof}{proof}{proofs}
+    \DeclareEnvironmentTuple{prl}{prooflemma}{Proof}{proof}{proofs}
+    \DeclareEnvironmentTuple{sol}{solution}{Solution}{solution}{solutions}
 
     % \newlist{problem}{enumerate}{2}
     % \setlist[problem,1]{wide,labelindent= 2mm, label={\textbf{ Problem \arabic*.}}}
     % \setlist[problem,2]{wide,labelindent = \parindent , label={\alph*)}}
+
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% THEOREM STYLE %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+    \theoremseparator{.}
+    \theoremsymbol{}
+    \theorembodyfont{\itshape}
+    \theoremheaderfont{\normalfont\bfseries}
+    \theoremstyle{plain}
+    \newtheorem{\GetTuple{thm}{1}}[othm]{\GetTuple{thm}{2}}
+    \newtheorem{\GetTuple{crl}{1}}[othm]{\GetTuple{crl}{2}}
+    \newtheorem{\GetTuple{lmm}{1}}[othm]{\GetTuple{lmm}{2}}
+    \newtheorem{\GetTuple{prp}{1}}[othm]{\GetTuple{prp}{2}}
+
+    \theorembodyfont{\upshape}
+    \newtheorem{\GetTuple{rmk}{1}}[oexm]{\GetTuple{rmk}{2}}
+    \newtheorem{\GetTuple{exm}{1}}[oexm]{\GetTuple{exm}{2}}
+    \newtheorem{\GetTuple{def}{1}}[odef]{\GetTuple{def}{2}}
+
+    \theoremseparator{:}
+    \theoremstyle{nonumberplain}
+    \newtheorem{\GetTuple{not}{1}}[oexm]{\GetTuple{not}{2}}
+    \newtheorem{\GetTuple{cmt}{1}}[oexm]{\GetTuple{cmt}{2}}
+
+
+    \theoremseparator{.}
+    \theoremsymbol{{\ensuremath{\blacksquare}}}
+    \theoremheaderfont{\itshape}
+    \newtheorem{\GetTuple{prf}{1}}{\GetTuple{prf}{2}}
+    \theoremsymbol{{\ensuremath{\square}}}
+    \newtheorem{\GetTuple{prl}{1}}{\GetTuple{prl}{2}}
+    \theoremsymbol{{\ensuremath{\triangleright}}}
+    \newtheorem{\GetTuple{sol}{1}}{\GetTuple{sol}{2}}
 }
 \DeclareOption*{\PackageWarning{theorems}{Unknown ‘\CurrentOption’}}
 \ProcessOptions\relax
 
 
 
-\newtheorem{otheorem}{Theorem}
-\newtheorem{oexample}{Example}
+
 
 
 % \makeatletter
@@ -97,93 +171,63 @@
 % }
 % \makeatother
 
-\makeatletter
-\@ifclassloaded{article}
-{
-    
-    \renewtheorem{otheorem}{Theorem}
-    
-    \renewtheorem{oexample}{Example}
-}
-{
-    \@ifclassloaded{book}
-    {
-        \renewtheorem{otheorem}{Theorem}[chapter]
-        \renewtheorem{oexample}{Example}[chapter]
-    }
-    {
-        \renewtheorem{otheorem}{Theorem}	
-        \renewtheorem{oexample}{Example}
-    }
-}
-\makeatother
 
 
-\theoremseparator{.}
-\theoremsymbol{}
-\theorembodyfont{\itshape}
-\theoremheaderfont{\normalfont\bfseries}
-\theoremstyle{plain}
-%\theoremstyle{theorem}
-\newtheorem{theorem}[otheorem]{{\extractfromtuple{theorem}{2}}}
-\newtheorem{corollary}[otheorem]{{\extractfromtuple{corollary}{1}}}
-\newtheorem{lemma}[otheorem]{\extractfromtuple{lemma}{1}}
-\newtheorem{proposition}[otheorem]{\extractfromtuple{proposition}{1}}
-\newtheorem{claim}[otheorem]{\extractfromtuple{claim}{1}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% THEOREM STYLE %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ 
+
+% \theoremseparator{.}
+% \theoremsymbol{}
+% \theorembodyfont{\itshape}
+% \theoremheaderfont{\normalfont\bfseries}
+% \theoremstyle{plain}
+% \newtheorem{\GetTuple{thm}{1}}[othm]{\GetTuple{thm}{2}}
+% \newtheorem{\GetTuple{crl}{1}}[othm]{\GetTuple{crl}{2}}
+% \newtheorem{\GetTuple{lmm}{1}}[othm]{\GetTuple{lmm}{2}}
+% \newtheorem{\GetTuple{prp}{1}}[othm]{\GetTuple{prp}{2}}
+
+% \theorembodyfont{\upshape}
+% \newtheorem{\GetTuple{rmk}{1}}[oexm]{\GetTuple{rmk}{2}}
+% \newtheorem{\GetTuple{exm}{1}}[oexm]{\GetTuple{exm}{2}}
+% \newtheorem{\GetTuple{def}{1}}[odef]{\GetTuple{def}{2}}
+
+% \theoremseparator{:}
+% \theoremstyle{nonumberplain}
+% \newtheorem{\GetTuple{not}{1}}[oexm]{\GetTuple{not}{2}}
+% \newtheorem{\GetTuple{cmt}{1}}[oexm]{\GetTuple{cmt}{2}}
 
 
-\theoremseparator{.}
-\theoremsymbol{}
-\theorembodyfont{\upshape}
-\theoremheaderfont{\normalfont\bfseries}
-\theoremstyle{plain}
-\newtheorem{remark}{\extractfromtuple{remark}{2}}
-\newtheorem{example}[oexample]{\extractfromtuple{example}{2}}
-\newtheorem{definition}{\extractfromtuple{definition}{2}}
+% \theoremseparator{.}
+% \theoremsymbol{{\ensuremath{\blacksquare}}}
+% \theoremheaderfont{\itshape}
+% \newtheorem{\GetTuple{prf}{1}}{\GetTuple{prf}{2}}
+% \theoremsymbol{{\ensuremath{\square}}}
+% \newtheorem{\GetTuple{prl}{1}}{\GetTuple{prl}{2}}
+% \theoremsymbol{{\ensuremath{\triangleright}}}
+% \newtheorem{\GetTuple{sol}{1}}{\GetTuple{sol}{2}}
 
 
 
-\theoremseparator{:}
-\theoremsymbol{}
-\theorembodyfont{\upshape}
-\theoremheaderfont{\normalfont\bfseries}
-\theoremstyle{nonumberplain}
-\newtheorem{comment}{\extractfromtuple{comment}{2}}
-% \newtheorem{observation}{\extractfromtuple{observation}{2}}
-% \newtheorem{intuition}{دریافت}
-\newtheorem{note}{\extractfromtuple{note}{2}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% THEOREM CROSS-REFERENCE %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% \crefname{{\GetTuple{thm}{1}}}{{\GetTuple{thm}{3}}}{{\GetTuple{thm}{4}}}
+% \crefname{{\GetTuple{crl}{1}}}{{\GetTuple{crl}{3}}}{{\GetTuple{crl}{4}}}
+% \crefname{{\GetTuple{lmm}{1}}}{{\GetTuple{lmm}{3}}}{{\GetTuple{lmm}{4}}}
+% \crefname{{\GetTuple{prp}{1}}}{{\GetTuple{prp}{3}}}{{\GetTuple{prp}{4}}}
+% \crefname{{\GetTuple{rmk}{1}}}{{\GetTuple{rmk}{3}}}{{\GetTuple{rmk}{4}}}
+% \crefname{{\GetTuple{exm}{1}}}{{\GetTuple{exm}{3}}}{{\GetTuple{exm}{4}}}
+% \crefname{{\GetTuple{def}{1}}}{{\GetTuple{def}{3}}}{{\GetTuple{def}{4}}}
+% \crefname{{\GetTuple{not}{1}}}{{\GetTuple{not}{3}}}{{\GetTuple{not}{4}}}
+% \crefname{{\GetTuple{cmt}{1}}}{{\GetTuple{cmt}{3}}}{{\GetTuple{cmt}{4}}}
+% \crefname{{\GetTuple{prf}{1}}}{{\GetTuple{prf}{3}}}{{\GetTuple{prf}{4}}}
+% \crefname{{\GetTuple{prl}{1}}}{{\GetTuple{prl}{3}}}{{\GetTuple{prl}{4}}}
+% \crefname{{\GetTuple{sol}{1}}}{{\GetTuple{sol}{3}}}{{\GetTuple{sol}{4}}}
 
 
-\theoremseparator{.}
-\theoremsymbol{{\ensuremath{\blacksquare}}}
-\theorembodyfont{\upshape}
-\theoremheaderfont{\itshape}
-\theoremstyle{nonumberplain}
-\newtheorem{proof}{\extractfromtuple{proof}{2}}
-\theoremsymbol{{\ensuremath{\square}}}
-\newtheorem{prooflemma}{\extractfromtuple{prooflemma}{2}}
-\theoremsymbol{{\ensuremath{\triangleright}}}
-\newtheorem{solution}{\extractfromtuple{solution}{2}}
-
-
-
-
-\crefname{theorem}{{\extractfromtuple{theorem}{2}}}{{\extractfromtuple{theorem}{3}}}
-\crefname{example}{\extractfromtuple{example}{1}}{\extractfromtuple{example}{2}}
-\crefname{lemma}{\extractfromtuple{lemma}{1}}{\extractfromtuple{lemma}{2}}
-\crefname{proposition}{\extractfromtuple{proposition}{1}}{\extractfromtuple{proposition}{2}}
-% \crefname{example}{نمونه‌ی}{نمونه‌ها‌ی}
-% \crefname{corollary}{پی‌آمد}{پی‌آمدها‌ی}
-% \crefname{lemma}{لم}{لم‌ها‌ی}
-% \crefname{proposition}{گزاره‌ی}{گزاره‌ها‌ی}
-% \crefname{remark}{ملاحظه‌ی}{ملاحظات}
-% \crefname{definition}{تعریف}{تعریف‌ها‌ی}
-% \crefname{note}{نکته‌ی}{نکته‌های}
-% \crefname{equation}{برابری}{برابری‌های}
+% \crefalias{othm}{{\GetTuple{thm}{1}}}
 % \crefname{algorithm}{الگوریتم}{الگوریتم‌های}
 % \crefname{section}{بخش}{بخش‌های}
 % \crefname{figure}{شکل}{شکل‌های}
-% \crefname{proof}{برهان}{برهان‌های}
 
 
 % \newcommand{\updatecref}[2]{
