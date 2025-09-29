@@ -18,11 +18,13 @@
 \input{Commands.tex}
 \input{Letters.tex}
 \input{Notation.tex}
-\input{Cryptography.tex}
-\input{Probability.tex}
+
 \input{Algebra.tex}
+\input{Analysis.tex}
 \input{Complexity.tex}
+\input{Cryptography.tex}
 \input{Logic.tex}
+\input{Probability.tex}
 
 
 \newcommand{\notlet}[1]{\ensuremath{\makebox[0pt]{$\not$}#1}}
@@ -40,74 +42,17 @@
 \DeclareMathOperator*{\rng}{rng}
 
 
-%geometry
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% GEOMETRY %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \newcommand*{\dang}{\measuredangle} %% Directed angle
 \newcommand*{\ray}[1]{\overrightarrow{#1}} 
 \newcommand*{\seg}[1]{\overline{#1}}
 \newcommand*{\arc}[1]{\wideparen{#1}}
 
-%sets
-\newcommand*{\Reals}{\ensuremath{\mathbb{R}}}
-\newcommand*{\ExtReals}{\overline{\Reals}}
-\newcommand*{\Rationals}{\ensuremath{\mathbb{Q}}}
-\newcommand*{\Irrationals}{\ensuremath{\mathbb{Q}^c}}
-\newcommand*{\Naturals}{\ensuremath{\mathbb{N}}}
-\newcommand*{\Integers}{\ensuremath{\mathbb{Z}}}
-\newcommand*{\Complex}{\ensuremath{\mathbb{C}}}
-\newcommand*{\TimeDomain}{\bbT}
-\newcommand{\powerset}[1]{\ensuremath{\func{\calP}{#1}}}
 
-
-%algebra
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% MISCELLANEOUS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \newcommand{\bsub}[1]{\ensuremath{{\phantom{}}_{#1}}}
 
-
-%analysis
-\newcommand*{\metricSpace}[2]{\ensuremath{\left(#1,#2\right)}}
-\newcommand*{\normedSpace}[2]{\ensuremath{\left(#1,#2\right)}}
-
-
-\makeatletter
-\DeclareMathOperator*{\@DiffOperator}{D}
-\DeclareMathOperator*{\@diffOperator}{d}
-\newcommand{\DiffOperator}{\ensuremath{\@DiffOperator}\!}
-\newcommand{\diffOperator}{\ensuremath{\@diffOperator}\!}
-\newcommand{\ODiff}[2]{\ensuremath{\frac{\diffOperator  #1}{\diffOperator #2}}}
-\newcommand{\PDiffOperator}{\ensuremath{\partial}}
-\newcommand{\PDiff}[2]{\ensuremath{\frac{\PDiffOperator  #1}{\PDiffOperator #2}}}
-\DeclareMathOperator*{\divergence}{div}
-\makeatother
-\DeclareMathOperator*{\argmax}{argmax}
-\DeclareMathOperator*{\argmin}{argmin}
-
-\DeclareMathOperator*{\vol}{vol}
-\DeclareMathOperator*{\Res}{Res}
-
-%linear algebra
-\newcommand*{\Matrices}[3][\Field]{\ensuremath{\func{\mathcal{M}_{#2 \times #3}}{#1}}}
-\newcommand*{\squareMatrices}[2][\Field]{\ensuremath{\func{\mathcal{M}_{#2}}{#1}}}
-\newcommand*{\IdentityMatrix}{\mathbb{I}}
-
-\newenvironment{amatrix}[2]{
-	\left[\begin{array}{@{}*{#1}{c}|!{\hspace{1ex} }@{}*{#2}{c}}
-		}{%
-	\end{array}\right]
-	}
-%}	
-\DeclareMathOperator*{\colSpace}{colsp}
-\DeclareMathOperator*{\rowSpace}{rowsp}
-\DeclareMathOperator*{\rank}{rank}
-\DeclareMathOperator*{\nullity}{null}
-\DeclareMathOperator*{\image}{im}
-\DeclareMathOperator*{\eigenSpace}{eigenspace}
-\DeclareMathOperator*{\algmult}{algmult}
-\DeclareMathOperator{\trace}{tr}
-
-	
-
-
-%logic
 \newcommand*{\xor}{\ensuremath{\oplus}}
 
 

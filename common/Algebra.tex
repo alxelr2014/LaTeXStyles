@@ -1,3 +1,5 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% ABSTRACT ALGEBRA %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \newcommand*{\Field}{\ensuremath{\mathbb{F}}}
 \newcommand*{\DSZero}{\ensuremath{\mathbb{0}}}
 \newcommand*{\DSOne}{\ensuremath{\mathbb{1}}}
@@ -19,3 +21,24 @@
 
 \DeclareMathOperator*{\Hom}{Hom}
 \newcommand{\algHom}[1]{\ensuremath{\func{\Hom}{#1}}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% LINEAR ALGEBRA %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand*{\Matrices}[3][\Field]{\ensuremath{\func{\mathcal{M}_{#2 \times #3}}{#1}}}
+\newcommand*{\squareMatrices}[2][\Field]{\ensuremath{\func{\mathcal{M}_{#2}}{#1}}}
+\newcommand*{\IdentityMatrix}{\mathbb{I}}
+
+\newenvironment{amatrix}[2]{
+	\left[\begin{array}{@{}*{#1}{c}|!{\hspace{1ex} }@{}*{#2}{c}}
+		}{%
+	\end{array}\right]
+	}
+%}	
+\DeclareMathOperator*{\colSpace}{colsp}
+\DeclareMathOperator*{\rowSpace}{rowsp}
+\DeclareMathOperator*{\rank}{rank}
+\DeclareMathOperator*{\nullity}{null}
+\DeclareMathOperator*{\image}{im}
+\DeclareMathOperator*{\eigenSpace}{eigenspace}
+\DeclareMathOperator*{\algmult}{algmult}
+\DeclareMathOperator{\trace}{tr}

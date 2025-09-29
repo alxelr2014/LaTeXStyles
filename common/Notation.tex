@@ -1,10 +1,12 @@
-%intervals
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% INTERVALS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \DeclarePairedDelimiterX{\clcl}[2]{[}{]}{#1,#2}
 \DeclarePairedDelimiterX{\clop}[2]{[}{[}{#1,#2}
 \DeclarePairedDelimiterX{\opcl}[2]{]}{]}{#1,#2}
 \DeclarePairedDelimiterX{\opop}[2]{]}{[}{#1,#2}
 
-%pairs
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% PAIRED DELIMITER %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \DeclarePairedDelimiterCommand{abs}{\lvert}{\rvert}
 \DeclarePairedDelimiterCommand{norm}{\lVert}{\rVert}
 \DeclarePairedDelimiterCommand{floor}{\lfloor}{\rfloor}
@@ -18,9 +20,8 @@
 \DeclarePairedDelimiterCommand{ket}{\lvert}{\rangle}
 \DeclarePairedDelimiterCommand{eval}{.}{\rvert}
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% FUNCTIONS, BRAKET, and SET %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-
-%functions
 \DeclareFunctionCommand{func}{bracket}
 \DeclareFunctionCommand{squareFunc}{squareBracket}
 \DeclareFunctionCommand{curlyFunc}{curlyBracket}
@@ -28,11 +29,18 @@
 \DeclareOperatorFunctionCommand{operatorFunc}{bracket}{bracket}
 \DeclareOperatorFunctionCommand{squareOpFunc}{squareBracket}{bracket}
 
-
-%braket
 \DeclareTripleDelimCommand{braket}{\langle}{\vert}{\rangle}
 
-
-
-%set
 \DeclareSplitDelimCommand{set}{\{}{\vert}{\}}{|}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% COMMON SETS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand*{\Reals}{\ensuremath{\mathbb{R}}}
+\newcommand*{\ExtReals}{\overline{\Reals}}
+\newcommand*{\Rationals}{\ensuremath{\mathbb{Q}}}
+\newcommand*{\Irrationals}{\ensuremath{\mathbb{Q}^c}}
+\newcommand*{\Naturals}{\ensuremath{\mathbb{N}}}
+\newcommand*{\Integers}{\ensuremath{\mathbb{Z}}}
+\newcommand*{\Complex}{\ensuremath{\mathbb{C}}}
+\newcommand*{\TimeDomain}{\bbT}
+\newcommand{\powerset}[1]{\ensuremath{\func{\calP}{#1}}}

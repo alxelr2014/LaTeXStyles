@@ -1,0 +1,21 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% ANALYSIS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand*{\metricSpace}[2]{\ensuremath{\left(#1,#2\right)}}
+\newcommand*{\normedSpace}[2]{\ensuremath{\left(#1,#2\right)}}
+
+
+\makeatletter
+\DeclareMathOperator*{\@DiffOperator}{D}
+\DeclareMathOperator*{\@diffOperator}{d}
+\newcommand{\DiffOperator}{\ensuremath{\@DiffOperator}\!}
+\newcommand{\diffOperator}{\ensuremath{\@diffOperator}\!}
+\newcommand{\ODiff}[2]{\ensuremath{\frac{\diffOperator  #1}{\diffOperator #2}}}
+\newcommand{\PDiffOperator}{\ensuremath{\partial}}
+\newcommand{\PDiff}[2]{\ensuremath{\frac{\PDiffOperator  #1}{\PDiffOperator #2}}}
+\DeclareMathOperator*{\divergence}{div}
+\makeatother
+\DeclareMathOperator*{\argmax}{argmax}
+\DeclareMathOperator*{\argmin}{argmin}
+
+\DeclareMathOperator*{\vol}{vol}
+\DeclareMathOperator*{\Res}{Res}
