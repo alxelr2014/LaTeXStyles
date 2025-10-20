@@ -1,0 +1,67 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{titlepage}
+\RequirePackage{graphicx,float}
+\RequirePackage{xparse}
+
+\NewDocumentCommand{\TitlePage}{O{Sharif University of Technology}O{Department of Mathematical Sciences}mmmmO{\today}}{
+    \begin{titlepage}
+        \begin{center}
+            \includegraphics[width=0.25\textwidth]{col-sharif.png}
+        \end{center}
+        \newcommand{\HRule}{\rule{\linewidth}{0.5mm}}
+        \center
+        
+        %------------------------------------------------
+        %	Headings
+        %------------------------------------------------
+        
+        {\LARGE #1}\\[0.5cm] 
+        {\LARGE #2}\\[1.5cm]
+        
+        {\Large #3}\\[0.5cm]
+        
+        
+        %------------------------------------------------
+        %	Title
+        %------------------------------------------------
+        
+        \HRule\\[0.4cm]
+        
+        {\huge\bfseries #4}\\[0.4cm] % Title of your document
+        
+        \HRule\\[1.5cm]
+        
+        %------------------------------------------------
+        %	Author(s)
+        %------------------------------------------------
+        
+        \begin{center}
+            \large
+            \textit{
+                Author:
+            }\\
+            #5
+        \end{center}
+        \begin{center}
+            \large
+            \textit{
+                Supervisor:
+            }\\
+            #6
+        \end{center}
+
+        %------------------------------------------------
+        %	Date
+        %------------------------------------------------
+        
+        \vfill\vfill\vfill % Position the date 3/4 down the remaining page
+        
+        {\large #7} % Date, change the \today to a set date if you want to be precise
+        
+        %----------------------------------------------------------------------------------------
+        
+        \vfill % Push the date up 1/4 of the remaining page
+    \end{titlepage}
+}
+
+% -------------------- Header and Footer --------------------

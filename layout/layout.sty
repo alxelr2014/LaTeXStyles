@@ -2,16 +2,19 @@
 \ProvidesPackage{layout}
 \RequirePackage{geometry}
 \geometry{a4paper,
-	bindingoffset=0.2in,%
-	left=0.75in,
-	right=0.75in,
-	top=1in,
-	bottom=1in,%
-	footskip=.25in,
+	% bindingoffset=0in,%
+	left=1in,
+	right=1in,
+	top=0.5in,
+	bottom=0.5in,%
+	% footskip=.25in,
+	headheight=0.5in,
 	includehead,
 	includefoot,
 	heightrounded}
-
+% \RequirePackage[a4paper,top=0.5in,bottom=0.5in,left=1in,right=1in,
+% headheight=0.5in,
+% includeheadfoot]{geometry}
 
 \RequirePackage{fancyhdr}
 
@@ -26,48 +29,84 @@
 
 
 
-\pagestyle{fancy}
-
-\makeatletter%
-\@ifclassloaded{article}
-{
-	
-	\setlength{\footheight}{15.2pt}
-	\fancyfoot[C]{\textbf{\thepage}}
-	\fancyhead{}
-	\renewcommand{\headrulewidth}{0.0pt}
-	\renewcommand{\footrulewidth}{0.4pt}
-	
-	\fancypagestyle{plain}
-	{
-		\fancyhf{}
-	}
-	
+\fancypagestyle{main}{
+    % \fancyhead[LE,RO]{\textbf{\thepage}}
+    \fancyhf{}
+    % \fancyhead[LO]{\textbf{\rightmark}}
+    % \fancyhead[L]{\textbf{\nouppercase{\firstleftmark}}}
+    \fancyfoot[C]{\textbf{\thepage}}
+    % \renewcommand{\headrule}{\rule[1pt]{\textwidth}{1pt}}
+    \renewcommand{\footrule}{\iffootnote{}{\rule[1pt]{\textwidth}{1pt}\par}}
+    \renewcommand{\footnoterule}{\rule[1pt]{\textwidth}{1pt}\par}
 }
-{
-	\@ifclassloaded{book}
-	{
-		
-		\setlength{\headheight}{12pt}
-		\renewcommand{\headrulewidth}{1pt}
-		
-		\renewcommand{\chaptermark}[1]{\markboth{\thechapter.\ #1}{}}
-		\renewcommand{\sectionmark}[1]{\markright{\thesection\ #1}}
-		\fancyhead[LE,RO]{\textbf{\thepage}}
-		\fancyhead[LO]{\textbf{\rightmark}}
-		\fancyhead[RE]{\textbf{\leftmark}}
-		\fancyfoot{}
-		\fancypagestyle{plain}
-		{
-			\fancyhf{}
-		}
 
-	}
-	{
-		\setlength{\headheight}{12pt}
-	}
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyfoot[C]{\textbf{\thepage}}
+    \renewcommand{\headrule}{}
+    \renewcommand{\footrule}{\iffootnote{}{\rule[1pt]{\textwidth}{1pt}\par}}
+    \renewcommand{\footnoterule}{\rule[1pt]{\textwidth}{1pt}\par}
 }
-\makeatother%
+
+\fancypagestyle{toc}{
+    \fancyhf{}
+    % \fancyhead[L,R]{\rightmark}
+    % \fancyfoot[C]{\textbf{\thepage}}
+    % \renewcommand{\headrule}{\rule[1pt]{\textwidth}{1pt}}
+    \renewcommand{\footrule}{\rule[1pt]{\textwidth}{1pt}\par}
+    \renewcommand{\footnoterule}{}
+}
+
+\fancypagestyle{title}{
+    \fancyhf{}
+    \renewcommand{\headrule}{}
+    \renewcommand{\footrule}{}
+    \renewcommand{\footnoterule}{}
+}
+
+
+% \pagestyle{fancy}
+
+% \makeatletter%
+% \@ifclassloaded{article}
+% {
+	
+% 	\setlength{\footheight}{15.2pt}
+% 	\fancyfoot[C]{\textbf{\thepage}}
+% 	\fancyhead{}
+% 	\renewcommand{\headrulewidth}{0.0pt}
+% 	\renewcommand{\footrulewidth}{0.4pt}
+	
+% 	\fancypagestyle{plain}
+% 	{
+% 		\fancyhf{}
+% 	}
+	
+% }
+% {
+% 	\@ifclassloaded{book}
+% 	{
+		
+% 		\setlength{\headheight}{12pt}
+% 		\renewcommand{\headrulewidth}{1pt}
+		
+% 		\renewcommand{\chaptermark}[1]{\markboth{\thechapter.\ #1}{}}
+% 		\renewcommand{\sectionmark}[1]{\markright{\thesection\ #1}}
+% 		\fancyhead[LE,RO]{\textbf{\thepage}}
+% 		\fancyhead[LO]{\textbf{\rightmark}}
+% 		\fancyhead[RE]{\textbf{\leftmark}}
+% 		\fancyfoot{}
+% 		\fancypagestyle{plain}
+% 		{
+% 			\fancyhf{}
+% 		}
+
+% 	}
+% 	{
+% 		\setlength{\headheight}{12pt}
+% 	}
+% }
+% \makeatother%
 
 
 
