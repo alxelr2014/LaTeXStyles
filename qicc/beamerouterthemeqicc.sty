@@ -1,0 +1,51 @@
+\mode<presentation>
+
+	
+	\setbeamertemplate{headline}{
+
+		\begin{beamercolorbox}{primary header}
+			\vskip4pt
+			\begin{minipage}[]{0.17\paperwidth}
+				\centering 
+				\pgfuseimage{qicc logo}
+			\end{minipage}
+			\begin{minipage}[]{0.66\paperwidth}
+				\begin{beamercolorbox}{secondary header}
+					\vskip1pt
+					\centering \usebeamerfont{group name}\usebeamercolor{group name}	Sharif Qauntum Center
+					\vskip2pt
+				\end{beamercolorbox}
+				\begin{beamercolorbox}{primary header}
+					\vskip1pt 
+					\centering \usebeamerfont{group subtitle}\usebeamercolor[fg]{group subtitle}		Information, Communication, and Computations
+					\vskip1pt
+				\end{beamercolorbox}
+
+			\end{minipage}
+			\begin{minipage}[]{0.15\paperwidth}
+				\centering 
+				\pgfuseimage{sharif logo}
+			\end{minipage}
+			\vskip1pt
+		\end{beamercolorbox}
+		\begin{beamercolorbox}{tertiary header}
+			\vskip2pt
+		\end{beamercolorbox}
+	}
+	
+	\setbeamertemplate{footline}
+{%
+\hbox{%
+			\begin{beamercolorbox}[wd= 0.34\paperwidth, dp=4pt, ht = 8pt,left,leftskip=2ex]{primary footer}
+				  \usebeamerfont{footer} \usebeamercolor[fg]{author footer} \insertdate 
+			\end{beamercolorbox}%
+			\begin{beamercolorbox}[wd= 0.33\paperwidth, dp=4pt, ht = 8pt,center]{secondary footer}
+					  \usebeamerfont{footer} \usebeamercolor{number footer}\insertframenumber 
+			\end{beamercolorbox}%
+			\begin{beamercolorbox}[wd= 0.33\paperwidth, dp=4pt, ht = 8pt,right,rightskip=4ex]{primary footer}
+				\usebeamerfont{footer} \usebeamercolor[fg]{author footer} \insertauthor	
+			\end{beamercolorbox}%
+}
+}
+
+\mode<all>

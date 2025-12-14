@@ -1,0 +1,55 @@
+\mode<presentation>
+
+%\setbeamertemplate{background}{
+%	\begin{tikzpicture}
+%		\useasboundingbox (0,0) rectangle(\the\paperwidth,\the\paperheight);
+%		\fill[color=brown] (0,2) rectangle (\the\paperwidth,\the\paperheight);
+%		\fill[color=orange] (0,0) rectangle(2.95,1.9);
+%		\fill[color=blue!50!cyan!80] (3.05,0) rectangle(\the\paperwidth,1.9);
+%		\ifnum\thepage>1\relax%
+%		\fill[white,opacity=1] (0,0) rectangle(\the\paperwidth,\the\paperheight);
+%		\fi
+%	\end{tikzpicture}
+%}
+
+% Title page
+\setbeamertemplate{title page}
+{
+		\begin{beamercolorbox}[wd = 0.95\paperwidth,leftskip=10ex]{subtitle titlepage}
+		\usebeamerfont{short subtitle}\insertshortsubtitle 
+
+		\usebeamerfont{subtitle} \insertsubtitle
+		\end{beamercolorbox}
+		\vspace{10pt}
+		\begin{beamercolorbox}[wd = 0.95\paperwidth,center]{shorttitle titlepage}
+			\usebeamerfont{short title}\insertshorttitle 
+		\end{beamercolorbox}
+		\vspace{16pt}
+		
+		\begin{beamercolorbox}[wd = 0.95\paperwidth,center]{title titlepage}
+			\usebeamerfont{title}\inserttitle 
+		\end{beamercolorbox}
+
+		\vspace{16pt}
+
+		\begin{beamercolorbox}[wd = 0.95\paperwidth,center]{author titlepage}
+			\usebeamerfont{author}\insertauthor
+		\end{beamercolorbox}
+
+		\vspace{4pt}
+
+		\begin{beamercolorbox}[wd = 0.95\paperwidth,center]{institute titlepage}
+			\usebeamerfont{institute}\insertshortauthor
+		\end{beamercolorbox}
+		\begin{beamercolorbox}[wd = 0.95\paperwidth,center]{institute titlepage}			
+			\usebeamerfont{institute}\insertshortinstitute
+		\end{beamercolorbox}
+		\begin{beamercolorbox}[wd = 0.95\paperwidth,center]{institute titlepage}
+			\usebeamerfont{institute}\insertinstitute
+		\end{beamercolorbox}
+}
+
+\setbeamertemplate{items}[circle]
+\setbeamertemplate{sections/subsections in toc}[circle]
+
+\mode<all>
